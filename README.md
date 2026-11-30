@@ -4,7 +4,7 @@
 
 - 주소: https://chaminjae2026.github.io/peoplebook/
 - 공식 블로그: https://blog.naver.com/peoplebook_kr
-- 문의: chaminjae.office@gmail.com
+- 문의: peoplebooks.office@gmail.com
 
 ## 책
 

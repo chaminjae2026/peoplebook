@@ -557,7 +557,7 @@
       var name = nameEl.value.trim();
       var subject = "출간 상담 신청" + (name ? " — " + name : "");
       mailLink.href =
-        "mailto:chaminjae.office@gmail.com?subject=" +
+        "mailto:peoplebooks.office@gmail.com?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(bodyText());
@@ -657,7 +657,7 @@
         submitBtn.textContent = "상담 신청하기";
       }
 
-      fetch("https://formsubmit.co/ajax/chaminjae.office@gmail.com", {
+      fetch("https://formsubmit.co/ajax/peoplebooks.office@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
