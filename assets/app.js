@@ -153,18 +153,54 @@
   var STATUS_1932 =
     "출간 준비 중입니다. 종이책은 교보문고 퍼플(POD)에서, EPUB 전자책은 유페이퍼에서 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
 
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- header ---------- */
   var header = document.getElementById("site-header");
+  var navToggle = document.getElementById("nav-toggle");
+  var siteNav = document.getElementById("site-nav");
+
   function onScroll() {
     if (!header) return;
-    header.classList.toggle("is-stuck", window.scrollY > 12);
+    header.classList.toggle("is-stuck", window.scrollY > 24);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  function closeNav() {
+    if (!header) return;
+    header.classList.remove("is-open");
+    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (navToggle && header) {
+    navToggle.addEventListener("click", function () {
+      var open = header.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  if (siteNav) {
+    siteNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeNav();
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!header || !header.classList.contains("is-open")) return;
+    if (header.contains(e.target)) return;
+    closeNav();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeNav();
+  });
+
   /* ---------- reveal ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -179,6 +215,150 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- hero carousel ---------- */
+  var hero = document.getElementById("hero-viewport");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dots .dot"));
+  var themeMeta = document.getElementById("theme-color");
+  var tones = ["#7A5C4C", "#59634E", "#4A4961", "#23334C", "#33343A"];
+  var current = 0;
+  var timer = null;
+  var paused = false;
+  var dialogOpen = false;
+
+  function setSlide(i) {
+    if (!slides.length) return;
+    current = ((i % slides.length) + slides.length) % slides.length;
+    slides.forEach(function (slide, idx) {
+      var on = idx === current;
+      slide.classList.toggle("is-active", on);
+      slide.setAttribute("aria-hidden", on ? "false" : "true");
+      var cover = slide.querySelector(".slide-cover");
+      if (cover) cover.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    dots.forEach(function (dot, idx) {
+      var on = idx === current;
+      dot.classList.toggle("is-active", on);
+      dot.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (themeMeta && tones[current]) themeMeta.setAttribute("content", tones[current]);
+  }
+
+  function next() { setSlide(current + 1); }
+  function prev() { setSlide(current - 1); }
+
+  function stopAuto() {
+    if (timer) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (reduceMotion || paused || dialogOpen || document.hidden) return;
+    timer = window.setInterval(function () {
+      if (paused || dialogOpen || document.hidden) return;
+      next();
+    }, 6500);
+  }
+
+  function pause() {
+    paused = true;
+    stopAuto();
+  }
+
+  function resume() {
+    paused = false;
+    startAuto();
+  }
+
+  if (slides.length) {
+    setSlide(0);
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener("click", function () {
+        setSlide(idx);
+        startAuto();
+      });
+    });
+
+    var prevBtn = document.getElementById("hero-prev");
+    var nextBtn = document.getElementById("hero-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { prev(); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { next(); startAuto(); });
+
+    if (hero) {
+      hero.addEventListener("pointerenter", pause);
+      hero.addEventListener("pointerleave", resume);
+      hero.addEventListener("focusin", pause);
+      hero.addEventListener("focusout", function (e) {
+        if (!hero.contains(e.relatedTarget)) resume();
+      });
+
+      /* 터치·마우스로 옆으로 넘기기 */
+      var startX = 0;
+      var startY = 0;
+      var dragging = false;
+      var moved = false;
+
+      hero.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        dragging = true;
+        moved = false;
+      });
+
+      hero.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        if (Math.abs(e.clientX - startX) > 12 && Math.abs(e.clientX - startX) > Math.abs(e.clientY - startY)) {
+          moved = true;
+        }
+      });
+
+      hero.addEventListener("pointerup", function (e) {
+        if (!dragging) return;
+        dragging = false;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) next(); else prev();
+          startAuto();
+        }
+      });
+
+      hero.addEventListener("pointercancel", function () {
+        dragging = false;
+      });
+
+      /* 넘기는 동작이 표지 클릭으로 이어지지 않게 */
+      hero.addEventListener(
+        "click",
+        function (e) {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        },
+        true
+      );
+
+      hero.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { prev(); startAuto(); }
+        if (e.key === "ArrowRight") { next(); startAuto(); }
+      });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    startAuto();
   }
 
   /* ---------- book dialog ---------- */
@@ -232,6 +412,8 @@
     lastFocus = document.activeElement;
     dialog.innerHTML = renderBook(id);
     dialog.showModal();
+    dialogOpen = true;
+    stopAuto();
     var closeBtn = dialog.querySelector(".dialog-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -252,6 +434,8 @@
   if (dialog) {
     dialog.addEventListener("close", function () {
       dialog.innerHTML = "";
+      dialogOpen = false;
+      startAuto();
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     });
     dialog.addEventListener("click", function (e) {
@@ -272,6 +456,7 @@
       lightboxImg.src = src;
       lightboxImg.alt = img ? img.alt : "책 속 지면";
       lightbox.showModal();
+      stopAuto();
       var c = lightbox.querySelector(".dialog-close");
       if (c) c.focus();
       return;
@@ -284,7 +469,30 @@
   if (lightbox) {
     lightbox.addEventListener("close", function () {
       lightboxImg.removeAttribute("src");
+      startAuto();
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+  }
+
+  /* ---------- 책 속 한 장 — 옆으로 넘기기 ---------- */
+  var track = document.getElementById("gallery-track");
+  var galPrev = document.getElementById("gal-prev");
+  var galNext = document.getElementById("gal-next");
+
+  function step() {
+    if (!track) return 0;
+    var item = track.querySelector(".gallery-item");
+    if (!item) return 0;
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    return item.getBoundingClientRect().width + gap;
+  }
+
+  if (track && galPrev && galNext) {
+    galPrev.addEventListener("click", function () {
+      track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    galNext.addEventListener("click", function () {
+      track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
 })();
