@@ -1,0 +1,290 @@
+/* 도서출판 피플 — 화면 동작 */
+(function () {
+  "use strict";
+
+  var BLOG = "https://blog.naver.com/peoplebook_kr";
+
+  var BOOKS = {
+    maeum1: {
+      kicker: "마음 씨앗 ① · 초등 저학년 인성·글쓰기",
+      title: "나를 사랑하는 첫걸음",
+      sub: "매일 한 줄 쓰고 마음 키우기",
+      cover: "assets/img/cover-maeum1.jpg",
+      coverAlt: "《마음 씨앗 ① 나를 사랑하는 첫걸음》 표지",
+      meta: [
+        ["판형", "176 × 248mm"],
+        ["쪽수", "120쪽"],
+        ["대상", "초등 저학년(1·2학년)"],
+        ["구성", "주 2회 · 26주 · 52회차"],
+        ["지은이", "금란"],
+        ["감수", "참인재미래교육협회"]
+      ],
+      body: [
+        "하루 10분, 아이와 마주 앉아 짧은 동화를 읽고 오늘의 문장을 따라 씁니다. 세상에서 하나뿐인 나를 아는 일에서 시작해, 내 마음을 알고 다독이는 법, 스스로 해내는 힘, 실수를 두려워하지 않는 용기를 26주 동안 차곡차곡 쌓습니다.",
+        "한 회마다 동화 한 편과 ‘오늘의 문장’, 따라 쓰기, ‘나의 한 줄 마음 일기’가 이어집니다. 아이는 쓰는 동안 자기 마음을 읽는 법을 배우고, 어른은 아이가 쓴 한 줄에서 그날의 마음을 만납니다. 26주를 마치면 마음 씨앗 1권 완주 인증서가 남습니다."
+      ],
+      tocTitle: "이 책의 구성",
+      toc: [
+        "1부 세상에서 하나뿐인 소중한 나",
+        "2부 내 마음을 알고 다독이기",
+        "3부 스스로 해내는 힘",
+        "4부 실수를 두려워하지 않는 용기",
+        "부록 마음 씨앗 1권을 마치며",
+        "한 회 = 52편의 짧은 동화 · 오늘의 문장 · 따라 쓰기 · 나의 한 줄"
+      ]
+    },
+
+    maeum2: {
+      kicker: "마음 씨앗 ② · 초등 저학년 인성·글쓰기",
+      title: "너와 함께 웃는 하루",
+      sub: "매일 한 줄 쓰고 마음 키우기",
+      cover: "assets/img/cover-maeum2.jpg",
+      coverAlt: "《마음 씨앗 ② 너와 함께 웃는 하루》 표지",
+      meta: [
+        ["판형", "176 × 248mm"],
+        ["쪽수", "120쪽"],
+        ["대상", "초등 저학년(1·2학년)"],
+        ["구성", "주 2회 · 26주 · 52회차"],
+        ["지은이", "금란"],
+        ["감수", "참인재미래교육협회"]
+      ],
+      body: [
+        "1권에서 나를 사랑하는 마음의 씨앗을 심었다면, 2권은 그 마음을 곁의 사람에게 건네는 연습입니다. 친구와 가족, 이웃과 함께 웃고 함께 서운해하는 하루들을 동화와 문장으로 만납니다.",
+        "1권과 같은 호흡으로, 동화 한 편과 오늘의 문장, 따라 쓰기, 나의 한 줄이 이어집니다. 1·2권을 모두 마치면 52회차의 기록이 남고, 《엄마와 함께 읽는 마음 씨앗》 가이드북이 그 기록을 가정의 대화로 이어 줍니다."
+      ],
+      tocTitle: "이 책의 구성",
+      toc: [
+        "1권과 같은 4부 구성, 주 2회 · 26주 · 52회차",
+        "동화 · 오늘의 문장 · 따라 쓰기 · 나의 한 줄",
+        "《엄마와 함께 읽는 마음 씨앗》과 1:1 매칭",
+        "초등 저학년 1·2학년, 매일 10분"
+      ]
+    },
+
+    guide: {
+      kicker: "마음 씨앗 시리즈 · 가이드북",
+      title: "엄마와 함께 읽는 마음 씨앗",
+      sub: "1·2권 통합 가이드북 — 하루 3분, 잠자리에서 들려주는 지혜 동화와 엄마의 편지",
+      cover: "assets/img/cover-guide.jpg",
+      coverAlt: "《엄마와 함께 읽는 마음 씨앗》 표지",
+      meta: [
+        ["판형", "176 × 248mm"],
+        ["쪽수", "116쪽"],
+        ["대상", "초등 저학년 자녀를 둔 부모"],
+        ["구성", "《마음 씨앗》 1·2권 104회차 1:1 매칭"],
+        ["지은이", "금란"],
+        ["감수", "참인재미래교육협회"]
+      ],
+      body: [
+        "아이가 잠들기 전, 하루 3분. 그날 아이가 읽은 《마음 씨앗》의 회차와 같은 번호의 지혜 동화를 들려주고, 이어서 엄마의 편지를 읽어 줍니다. 《마음 씨앗 ①·②》 1~104회차 전 회차를 1:1로 잇는 통합 가이드북입니다.",
+        "동화는 옛이야기의 결로 다시 쓴 짧은 이야기이고, 편지는 오늘 아이의 하루를 그대로 안아 주는 말로 쓰였습니다. 책과 가이드북을 나란히 펼치면, 아이의 필사 노트와 엄마의 목소리가 같은 문장을 만납니다."
+      ],
+      tocTitle: "이 책의 구성",
+      toc: [
+        "1권 연계 1~52회차 · 2권 연계 1~52회차",
+        "회차마다 — 아이 책 속 한 문장",
+        "회차마다 — 엄마가 들려주는 두 번째 이야기",
+        "회차마다 — 잠자리에서 읽어 주는 엄마의 편지"
+      ]
+    },
+
+    phonics: {
+      kicker: "파닉스 완결 시리즈 · 초등 고학년~중등",
+      title: "한 권으로 끝내는 고학년 파닉스",
+      sub: "1권 완결 풀버전 — 중등 필수 어휘 · 테스트 · 노트 부록 126쪽",
+      cover: "assets/img/cover-phonics.jpg",
+      coverAlt: "《한 권으로 끝내는 고학년 파닉스》 표지",
+      meta: [
+        ["판형", "176 × 248mm"],
+        ["쪽수", "126쪽"],
+        ["구성", "6파트 24유닛 · 테스트 8회 · 노트 부록 3종"],
+        ["대상", "초등 고학년 ~ 중등"],
+        ["지은이", "금란"],
+        ["감수", "참인재미래교육협회"]
+      ],
+      body: [
+        "중학교, 고등학교로 올라갈수록 영어가 갑자기 어려워지는 이유는 단어가 길어지기 때문입니다. information, experience, environment — 외워서는 닿을 수 없는 단어들의 소리 규칙을 익히면 영단어가 다시 손에 잡힙니다. 이 책은 24유닛 동안 같은 원리를 반복해, 처음 보는 단어도 스스로 읽는 힘을 만듭니다.",
+        "유닛마다 중등 내신 필수 단어 10개를 발음기호·뜻과 함께 배치했습니다. 한 유닛이 끝나면 철자 빈칸, 10초 스피드 읽기, 받아쓰기와 문장 빈칸, 자가 테스트로 같은 단어를 네 번 더 만납니다."
+      ],
+      tocTitle: "6파트 24유닛",
+      toc: [
+        "PART 01 움직이는 단모음",
+        "PART 02 장모음과 마법 e",
+        "PART 03 자음과 이중자음",
+        "PART 04 이중모음 · 겹모음",
+        "PART 05 R통제 · 불규칙 · 복수형",
+        "PART 06 음절과 강세 어휘",
+        "Part Review 6회 · Final Mastery Test 2회",
+        "부록 3종 — 단어 3회 쓰기 노트 · 혼동 철자 3회 쓰기 노트 · 규칙 총정리표"
+      ]
+    },
+
+    gh1932: {
+      kicker: "증보 완결본 · 역사 소설",
+      title: "1932 경성, 이름 없는 밀정들의 기록",
+      sub: "100일의 거짓말 — 살아남기 위해 쓴 가면, 끝내 선택한 신념",
+      cover: "assets/img/cover-1932.jpg",
+      coverAlt: "《1932 경성, 이름 없는 밀정들의 기록》 표지",
+      meta: [
+        ["판형", "152 × 225mm (신국판)"],
+        ["쪽수", "46쪽 (종이책)"],
+        ["형태", "종이책 + EPUB 전자책"],
+        ["분야", "역사 소설 · 증보 완결본"],
+        ["지은이", "금란"],
+        ["감수", "참인재미래교육협회"]
+      ],
+      body: [
+        "1932년 경성. 화려한 본정 거리 뒤편, 비밀 전당포에 이름 없는 사람들이 오갔습니다. 총독부 동양척식회사의 비밀 자금이 오가던 곳에서, 조선인 소작인이었던 주인공은 강제로 빼앗긴 땅을 되찾기 위해 위험한 거래를 시작합니다.",
+        "그 거래의 대가로 그는 조선총독부 동기금고의 비밀 전당포를 들여다보게 됩니다. 이 책은 영웅담이 아니라, 한 끼의 밤과 내일의 생존을 고민하던 평범한 사람들이 시대의 방향이 바뀌는 자리에 서 있던 순간들의 기록입니다.",
+        "각 장 끝에는 당시의 실제 역사와 제도를 더 깊이 이해할 수 있는 ‘역사 깊이 읽기’를 덧붙였습니다. 증보 완결본은 표지와 내지의 인쇄 기준을 새로 잡아 다시 만든 판본입니다."
+      ],
+      tocTitle: "이 책의 흐름",
+      toc: [
+        "프롤로그 — 사건을 마주친 어느 말단 경찰의 기록",
+        "1장 ~ 13장 — 본정의 비밀 전당포와 조선총독부 동기금고",
+        "각 장 끝 ‘역사 깊이 읽기’ — 당시 제도와 사건 사료",
+        "부록 — 1932년 연표와 사건 사료"
+      ]
+    }
+  };
+
+  var STATUS_DEFAULT =
+    "출간 준비 중입니다. 교보문고 퍼플(POD) 종이책을 먼저 등록하고, 스마트스토어와 유페이퍼를 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
+  var STATUS_1932 =
+    "출간 준비 중입니다. 종이책은 교보문고 퍼플(POD)에서, EPUB 전자책은 유페이퍼에서 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
+
+  /* ---------- header ---------- */
+  var header = document.getElementById("site-header");
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle("is-stuck", window.scrollY > 12);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- book dialog ---------- */
+  var dialog = document.getElementById("book-dialog");
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function renderBook(id) {
+    var b = BOOKS[id];
+    if (!b) return "";
+    var status = id === "gh1932" ? STATUS_1932 : STATUS_DEFAULT;
+    var meta = b.meta.map(function (row) {
+      return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>";
+    }).join("");
+    var body = b.body.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    var toc = b.toc.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("");
+
+    return (
+      '<div class="dialog-scroll">' +
+        '<button class="dialog-close" data-close aria-label="닫기">✕</button>' +
+        '<div class="dialog-top">' +
+          '<img src="' + b.cover + '" alt="' + esc(b.coverAlt) + '" width="900" height="1268" loading="lazy">' +
+          "<div>" +
+            '<p class="dialog-kicker">' + esc(b.kicker) + "</p>" +
+            '<h3 id="bd-title">' + esc(b.title) + "</h3>" +
+            '<p class="dialog-sub">' + esc(b.sub) + "</p>" +
+            '<dl class="detail-list">' + meta + "</dl>" +
+          "</div>" +
+        "</div>" +
+        '<div class="dialog-body">' +
+          body +
+          "<h4>" + esc(b.tocTitle) + "</h4>" +
+          '<ul class="toc">' + toc + "</ul>" +
+          '<div class="status-box">' +
+            "<strong>출간 준비 중</strong>" +
+            "<p>" + esc(status) + "</p>" +
+            '<p style="margin-top:8px"><a href="' + BLOG + '" target="_blank" rel="noopener">블로그에서 출간 소식 보기 →</a></p>' +
+          "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function openBook(id) {
+    if (!dialog || !BOOKS[id]) return;
+    lastFocus = document.activeElement;
+    dialog.innerHTML = renderBook(id);
+    dialog.showModal();
+    var closeBtn = dialog.querySelector(".dialog-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-book]");
+    if (open) {
+      e.preventDefault();
+      openBook(open.getAttribute("data-book"));
+      return;
+    }
+    var close = e.target.closest("[data-close]");
+    if (close && dialog && dialog.open) {
+      dialog.close();
+    }
+  });
+
+  if (dialog) {
+    dialog.addEventListener("close", function () {
+      dialog.innerHTML = "";
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-lightbox]");
+    if (btn && lightbox && lightboxImg) {
+      var src = btn.getAttribute("data-lightbox");
+      var img = btn.querySelector("img");
+      lastFocus = btn;
+      lightboxImg.src = src;
+      lightboxImg.alt = img ? img.alt : "책 속 지면";
+      lightbox.showModal();
+      var c = lightbox.querySelector(".dialog-close");
+      if (c) c.focus();
+      return;
+    }
+    if (lightbox && lightbox.open && e.target === lightbox) {
+      lightbox.close();
+    }
+  });
+
+  if (lightbox) {
+    lightbox.addEventListener("close", function () {
+      lightboxImg.removeAttribute("src");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
+  }
+})();
