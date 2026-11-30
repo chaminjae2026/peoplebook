@@ -474,6 +474,232 @@
     });
   }
 
+  /* ---------- 1인 출판 견적 설문 ---------- */
+  var quoteForm = document.getElementById("quote-form");
+  if (quoteForm) {
+    var qrValue = document.getElementById("qr-value");
+    var qrNote = document.getElementById("qr-note");
+    var mailLink = document.getElementById("quote-mail");
+    var statusEl = document.getElementById("quote-status");
+    var submitBtn = document.getElementById("quote-submit");
+    var nameEl = document.getElementById("q-name");
+    var phoneEl = document.getElementById("q-phone");
+    var emailEl = document.getElementById("q-email");
+    var topicEl = document.getElementById("q-topic");
+
+    function picked(name) {
+      return quoteForm.querySelector('input[name="' + name + '"]:checked');
+    }
+
+    function labelOf(el) {
+      return el ? el.getAttribute("data-label") || "" : "";
+    }
+
+    function num(el, attr) {
+      if (!el) return 0;
+      var v = parseInt(el.getAttribute(attr), 10);
+      return isNaN(v) ? 0 : v;
+    }
+
+    function estimate() {
+      var s = { q2: picked("q2") };
+      if (!s.q2) return null;
+      s.q1 = picked("q1");
+      s.q3 = picked("q3");
+      s.q4 = picked("q4");
+      s.q5 = picked("q5");
+      var base = num(s.q2, "data-base");
+      var add = num(s.q1, "data-add") + num(s.q3, "data-add") + num(s.q4, "data-add");
+      var pre = base + add;
+      var discount = 0;
+      if (num(s.q5, "data-discount") > 0) {
+        discount = Math.min(15, Math.max(10, Math.round(pre * 0.15)));
+      }
+      var total = pre - discount;
+      var low = Math.max(20, total - 10);
+      var high = total + 10;
+      return { low: low, high: high, total: total, discount: discount, s: s };
+    }
+
+    function surveyLines(s) {
+      return [
+        "Q1 원고 준비 상태: " + (labelOf(s.q1) || "미선택"),
+        "Q2 출간 형태: " + (labelOf(s.q2) || "미선택"),
+        "Q3 예상 분량: " + (labelOf(s.q3) || "미선택"),
+        "Q4 편집·홍보 지원: " + (labelOf(s.q4) || "미선택"),
+        "Q5 협회 소속: " + (labelOf(s.q5) || "미선택")
+      ].join("\r\n");
+    }
+
+    function bodyText() {
+      var e = estimate();
+      var s = e ? e.s : {
+        q1: picked("q1"), q2: picked("q2"), q3: picked("q3"),
+        q4: picked("q4"), q5: picked("q5")
+      };
+      var lines = [
+        "성함: " + (nameEl.value.trim() || "-"),
+        "연락처: " + (phoneEl.value.trim() || "-"),
+        "이메일: " + (emailEl.value.trim() || "-"),
+        "책 주제: " + (topicEl.value.trim() || "-"),
+        "",
+        "[출판 견적 설문]",
+        surveyLines(s),
+        "",
+        "예상 출간 비용: " + (e ? "약 " + e.low + "만 원 ~ " + e.high + "만 원대" : "미산정"),
+        "",
+        "도서출판 피플 1인 출판 상담을 신청합니다."
+      ];
+      return lines.join("\r\n");
+    }
+
+    function updateMail() {
+      var name = nameEl.value.trim();
+      var subject = "출간 상담 신청" + (name ? " — " + name : "");
+      mailLink.href =
+        "mailto:chaminjae.office@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(bodyText());
+    }
+
+    function setStatus(msg, kind) {
+      statusEl.textContent = msg;
+      statusEl.className = "quote-status" + (kind ? " is-" + kind : "");
+    }
+
+    function render() {
+      var e = estimate();
+      if (!e) {
+        qrValue.textContent = "Q2 출간 형태를 고르면 예상 비용이 표시됩니다";
+        qrValue.classList.add("is-empty");
+        qrNote.textContent = "원고 상태와 최종 사양에 따라 달라질 수 있는 사전 참고용 금액입니다.";
+      } else {
+        qrValue.classList.remove("is-empty");
+        qrValue.textContent =
+          "약 " + e.low + "만 원 ~ " + e.high + "만 원대";
+        qrNote.textContent =
+          "시중 출판 대행사 견적(55~170만 원대)보다 낮게 잡은 참고 금액입니다. " +
+          (e.discount
+            ? "협회 회원 특가 -" + e.discount + "만 원이 반영되었습니다. "
+            : "") +
+          "최종 확정 견적이 아닌 사전 참고용 금액입니다.";
+      }
+      updateMail();
+    }
+
+    quoteForm.addEventListener("change", function (ev) {
+      if (ev.target && ev.target.type === "radio") {
+        render();
+        setStatus("", "");
+      }
+    });
+
+    [nameEl, phoneEl, emailEl, topicEl].forEach(function (el) {
+      el.addEventListener("input", updateMail);
+    });
+
+    quoteForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var e = estimate();
+      var missing = ["q1", "q2", "q3", "q4", "q5"].filter(function (n) {
+        return !picked(n);
+      });
+      if (missing.length) {
+        setStatus("설문 항목(Q1~Q5)을 모두 선택해 주세요.", "err");
+        var first = quoteForm.querySelector('input[name="' + missing[0] + '"]');
+        if (first) first.focus();
+        return;
+      }
+      var name = nameEl.value.trim();
+      var phone = phoneEl.value.trim();
+      var email = emailEl.value.trim();
+      var topic = topicEl.value.trim();
+      if (!name || !phone) {
+        setStatus("성함과 연락처를 입력해 주세요.", "err");
+        (name ? phoneEl : nameEl).focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus("이메일 주소를 확인해 주세요.", "err");
+        emailEl.focus();
+        return;
+      }
+
+      var s = e.s;
+      var payload = {
+        name: name,
+        phone: phone,
+        email: email,
+        topic: topic || "-",
+        _subject: "도서출판 피플 출간 상담 신청 — " + name,
+        "원고 준비 상태": labelOf(s.q1),
+        "출간 형태": labelOf(s.q2),
+        "예상 분량": labelOf(s.q3),
+        "편집·홍보 지원": labelOf(s.q4),
+        "협회 소속": labelOf(s.q5),
+        "예상 출간 비용": "약 " + e.low + "만 원 ~ " + e.high + "만 원대",
+        "접수 경로": "도서출판 피플 홈페이지 견적 설문"
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "보내는 중…";
+      setStatus("상담 신청을 보내고 있습니다.", "");
+
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = window.setTimeout(function () {
+        if (ctrl) ctrl.abort();
+      }, 12000);
+
+      function done() {
+        window.clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "상담 신청하기";
+      }
+
+      fetch("https://formsubmit.co/ajax/chaminjae.office@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (res) {
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              return { ok: res.ok, data: data || {} };
+            });
+        })
+        .then(function (r) {
+          var ok =
+            r.ok && (r.data.success === "true" || r.data.success === true);
+          if (!ok) throw new Error("submit failed");
+          done();
+          setStatus(
+            "상담 신청이 접수되었습니다. 확인 후 보내주신 이메일로 답장드립니다.",
+            "ok"
+          );
+          quoteForm.reset();
+          render();
+        })
+        .catch(function () {
+          done();
+          setStatus(
+            "자동 접수가 지금은 되지 않았습니다. 아래 ‘메일로 바로 보내기’를 누르면 고르신 항목과 예상 견적이 메일에 그대로 채워집니다.",
+            "err"
+          );
+        });
+    });
+
+    render();
+  }
+
   /* ---------- 책 속 한 장 — 옆으로 넘기기 ---------- */
   var track = document.getElementById("gallery-track");
   var galPrev = document.getElementById("gal-prev");

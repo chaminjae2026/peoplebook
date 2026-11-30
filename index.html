@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=20261130g">
+<link rel="stylesheet" href="assets/style.css?v=20261130h">
 <script>document.documentElement.classList.add('js');</script>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}.hero-slide{position:relative !important;opacity:1 !important}.hero-slide + .hero-slide{margin-top:40px}</style></noscript>
 </head>
@@ -452,6 +452,122 @@
         </li>
       </ol>
 
+      <!-- 견적 설문 -->
+      <div class="quote reveal" id="quote">
+        <div class="quote-head">
+          <p class="quote-label">QUOTE</p>
+          <h3>출판 견적, 다섯 가지만 고르면 대략 알 수 있습니다</h3>
+          <p>고르신 내용에 따라 예상 출간 비용이 바로 계산됩니다. 금액은 사전 참고용입니다.</p>
+        </div>
+
+        <form class="quote-form" id="quote-form" novalidate>
+          <fieldset class="q">
+            <legend><span class="q-no">Q1</span> 원고 준비 상태</legend>
+            <div class="q-opts">
+              <label class="opt">
+                <input type="radio" name="q1" value="0" data-add="0" data-label="완성 원고 있음">
+                <span class="opt-body"><span class="opt-title">완성 원고 있음</span><span class="opt-note">기본</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q1" value="15" data-add="15" data-label="초고·강의안·메모 있음">
+                <span class="opt-body"><span class="opt-title">초고·강의안·메모 있음</span><span class="opt-note">+15만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q1" value="35" data-add="35" data-label="기획·목차부터 함께">
+                <span class="opt-body"><span class="opt-title">기획·목차부터 함께</span><span class="opt-note">+35만 원</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend><span class="q-no">Q2</span> 출간 형태</legend>
+            <div class="q-opts">
+              <label class="opt">
+                <input type="radio" name="q2" value="45" data-base="45" data-label="전자책(EPUB)만">
+                <span class="opt-body"><span class="opt-title">전자책(EPUB)만</span><span class="opt-note">기본 45만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q2" value="65" data-base="65" data-label="종이책(POD)+전자책">
+                <span class="opt-body"><span class="opt-title">종이책(POD)+전자책</span><span class="opt-note">기본 65만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q2" value="75" data-base="75" data-label="종이책+전자책+증정 인쇄 10부">
+                <span class="opt-body"><span class="opt-title">종이책+전자책+증정 인쇄 10부</span><span class="opt-note">기본 75만 원</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend><span class="q-no">Q3</span> 예상 분량</legend>
+            <div class="q-opts">
+              <label class="opt">
+                <input type="radio" name="q3" value="0" data-add="0" data-label="100쪽 이하">
+                <span class="opt-body"><span class="opt-title">100쪽 이하</span><span class="opt-note">기본</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q3" value="10" data-add="10" data-label="100~180쪽">
+                <span class="opt-body"><span class="opt-title">100~180쪽</span><span class="opt-note">+10만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q3" value="20" data-add="20" data-label="180쪽 이상">
+                <span class="opt-body"><span class="opt-title">180쪽 이상</span><span class="opt-note">+20만 원</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend><span class="q-no">Q4</span> 편집·홍보 지원 범위</legend>
+            <div class="q-opts">
+              <label class="opt">
+                <input type="radio" name="q4" value="0" data-add="0" data-label="표지·내지 조판·등록 중심">
+                <span class="opt-body"><span class="opt-title">조판·등록 중심</span><span class="opt-note">기본</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q4" value="20" data-add="20" data-label="문장 교정·윤문 포함">
+                <span class="opt-body"><span class="opt-title">문장 교정·윤문 포함</span><span class="opt-note">+20만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q4" value="30" data-add="30" data-label="블로그·스토어·협회 홍보 패키지 포함">
+                <span class="opt-body"><span class="opt-title">홍보 패키지까지</span><span class="opt-note">+30만 원</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="q">
+            <legend><span class="q-no">Q5</span> 협회 소속 여부</legend>
+            <div class="q-opts q-opts--2">
+              <label class="opt">
+                <input type="radio" name="q5" value="member" data-discount="1" data-label="참인재미래교육협회 정회원·원장·지역장">
+                <span class="opt-body"><span class="opt-title">협회 정회원·원장·지역장</span><span class="opt-note">협회 회원 특가 -10~15만 원</span></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="q5" value="0" data-discount="0" data-label="일반 저자">
+                <span class="opt-body"><span class="opt-title">일반 저자</span><span class="opt-note">할인 없음</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="quote-result" id="quote-result" aria-live="polite">
+            <p class="qr-label">예상 출간 비용</p>
+            <p class="qr-value" id="qr-value">Q2 출간 형태를 고르면 예상 비용이 표시됩니다</p>
+            <p class="qr-note" id="qr-note">원고 상태와 최종 사양에 따라 달라질 수 있는 사전 참고용 금액입니다.</p>
+          </div>
+
+          <div class="quote-fields">
+            <label class="field"><span>성함</span><input type="text" name="name" id="q-name" autocomplete="name" placeholder="홍길동"></label>
+            <label class="field"><span>연락처</span><input type="tel" name="phone" id="q-phone" autocomplete="tel" placeholder="010-0000-0000"></label>
+            <label class="field"><span>이메일</span><input type="email" name="email" id="q-email" autocomplete="email" placeholder="name@example.com"></label>
+            <label class="field"><span>책 주제</span><input type="text" name="topic" id="q-topic" placeholder="예. 지역에서 만난 아이들의 이야기"></label>
+          </div>
+
+          <div class="quote-actions">
+            <button class="btn btn-primary" type="submit" id="quote-submit">상담 신청하기</button>
+            <a class="quote-mail" id="quote-mail" href="mailto:chaminjae.office@gmail.com">메일로 바로 보내기</a>
+          </div>
+          <p class="quote-status" id="quote-status" role="status"></p>
+        </form>
+      </div>
+
       <div class="program-cta reveal">
         <div class="program-cta-copy">
           <h3>원고가 아직 없어도 괜찮습니다</h3>
@@ -580,6 +696,6 @@
   <img id="lightbox-img" src="" alt="">
 </dialog>
 
-<script src="assets/app.js?v=20261130g"></script>
+<script src="assets/app.js?v=20261130h"></script>
 </body>
 </html>
