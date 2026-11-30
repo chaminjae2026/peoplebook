@@ -1270,6 +1270,7 @@ dialog::backdrop {
 }
 
 .dialog-body p {
+  max-width: 68ch;
   color: var(--navy-soft);
   font-size: 15.5px;
   line-height: 1.88;
@@ -1292,6 +1293,7 @@ dialog::backdrop {
   margin-top: 12px;
   display: grid;
   gap: 7px;
+  max-width: 68ch;
 }
 
 .toc li {
