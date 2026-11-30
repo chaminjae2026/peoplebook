@@ -1367,12 +1367,17 @@ dialog::backdrop {
 /* ---------- reveal ---------- */
 
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 
-.reveal.is-in {
+.js .reveal.is-in {
   opacity: 1;
   transform: none;
 }
@@ -1410,7 +1415,7 @@ dialog::backdrop {
   }
 
   .hero-fan {
-    width: min(100%, 430px);
+    width: min(100%, 360px);
   }
 
   .hero h1 {
@@ -1574,12 +1579,8 @@ dialog::backdrop {
 }
 
 @media (max-width: 420px) {
-  .site-nav a.nav-books {
-    display: none;
-  }
-
   .hero-fan {
-    width: 100%;
+    width: min(100%, 330px);
   }
 
   .book-grid--3,
