@@ -409,6 +409,10 @@ ol {
   background: radial-gradient(130% 95% at 50% 0%, #45474e 0%, #33343a 46%, #292a2f 100%);
 }
 
+.tone-6 {
+  background: radial-gradient(130% 95% at 50% 0%, #24503f 0%, #16382b 46%, #0e2a20 100%);
+}
+
 .slide-eyebrow {
   font-size: clamp(11.5px, 1.4vw, 13.5px);
   font-weight: 500;
