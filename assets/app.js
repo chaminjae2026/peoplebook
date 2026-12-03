@@ -184,7 +184,7 @@
   var STATUS_1932 =
     "출간 준비 중입니다. 종이책은 교보문고 퍼플(POD)에서, EPUB 전자책은 유페이퍼에서 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
   var STATUS_AIMATH1 =
-    "종이책은 교보문고 퍼플(POD)에 판매 신청을 마쳤고, 스마트스토어는 준비 중입니다. 2권 [기본편]과 3권 [심화편]도 차례로 이어집니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
+    "종이책은 교보문고 퍼플(POD)에 판매 신청을 마쳤고(검수 2~3영업일), 스마트스토어는 준비 중입니다. 2권 [기본편]과 3권 [심화편]도 차례로 이어집니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
 
   var reduceMotion =
     window.matchMedia &&
@@ -431,7 +431,7 @@
           "<h4>" + esc(b.tocTitle) + "</h4>" +
           '<ul class="toc">' + toc + "</ul>" +
           '<div class="status-box">' +
-            "<strong>출간 준비 중</strong>" +
+            "<strong>" + (id === "aimath1" ? "교보문고 퍼플 신청 완료" : "출간 준비 중") + "</strong>" +
             "<p>" + esc(status) + "</p>" +
             '<p style="margin-top:8px"><a href="' + BLOG + '" target="_blank" rel="noopener">블로그에서 출간 소식 보기 →</a></p>' +
           "</div>" +
