@@ -179,6 +179,38 @@
     ]
   };
 
+  BOOKS.nogachi = {
+    kicker: "신간 · 에세이 · 자기 성찰",
+    title: "AI 시대, 무가치함과 싸우는 법",
+    sub: "완벽한 대답 앞에서 자꾸만 작아지는 당신에게 — 프롤로그부터 에필로그까지 3부 12장",
+    cover: "assets/img/cover-nogachi.jpg",
+    coverAlt: "《AI 시대, 무가치함과 싸우는 법》 표지 — 카디프 그린 바탕에 금빛 아치 창문과 새벽 빛",
+    meta: [
+      ["판형", "152 × 225mm (신국판)"],
+      ["쪽수", "64쪽"],
+      ["분야", "에세이 · 자기 성찰"],
+      ["정가", "종이책 15,000원 · 전자책 9,900원"],
+      ["지은이", "금란"],
+      ["펴낸곳", "도서출판 피플"]
+    ],
+    body: [
+      "AI가 10초 만에 완벽한 기획안을 쏟아내던 밤, 나는 가슴 한복판이 서늘해지는 것을 느꼈습니다. 몇 시간을 끙끙대던 일을 순식간에 해내는 화면 앞에서 처음에는 감탄했지만, 이내 ‘이건 내가 쓴 글인가, 기계가 쓴 글인가’라는 질문이 남았습니다. 편리함이 당연해질수록 내가 직접 할 줄 아는 일은 하나씩 지워지고, 남들은 여전히 나를 유능하다고 보는데 정작 내 속은 텅 비어 가는 듯했습니다.",
+      "이 책은 AI 사용법도, 미래 기술의 전망서도 아닙니다. 거대한 기술의 파도 앞에서 문득 자신이 작고 보잘것없게 느껴져 밤잠을 설쳤던 한 평범한 어른의 솔직한 고백록입니다. 빈 교실과 학부모의 편지, 화면 너머로는 닿지 않는 사람들의 온기를 거쳐, 결국 ‘기계가 절대 흉내 낼 수 없는 나만의 가치’를 다시 찾아 나선 기록입니다."
+    ],
+    tocTitle: "3부 12장 — 이 책의 흐름",
+    toc: [
+      "프롤로그 — 화면이 꺼진 밤, 나는 내가 바보처럼 느껴졌다",
+      "1부 기계가 똑똑해질수록 나는 자꾸 작아졌다 (1~4장)",
+      "2부 그래도 사람이 사람에게 건네는 온기 (5~8장)",
+      "3부 잘나지도 못나지도 않은, 고유한 나로 서기 (9~12장)",
+      "11장 2절 ‘내면의 고백 : 성벽 너머의 숨결’ — 산문시로 쓰인 한 장",
+      "에필로그 — 결국, 살아있다는 것의 눈부신 가치"
+    ],
+    statusTitle: "교보문고 퍼플 판매 신청 완료 · 검수 중",
+    status:
+      "종이책(신국판 64쪽, 15,000원)은 교보문고 퍼플(POD)을 통해 인쇄·판매됩니다. 교보 검수 2~3영업일 뒤 온라인 서점에서 만날 수 있고, 전자책(9,900원)은 유페이퍼에서 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다."
+  };
+
   var STATUS_DEFAULT =
     "출간 준비 중입니다. 교보문고 퍼플(POD) 종이책을 먼저 등록하고, 스마트스토어와 유페이퍼를 순차적으로 엽니다. 채널이 열리면 공식 블로그에서 가장 먼저 알려 드립니다.";
   var STATUS_1932 =
@@ -255,7 +287,7 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
   var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dots .dot"));
   var themeMeta = document.getElementById("theme-color");
-  var tones = ["#7A5C4C", "#59634E", "#4A4961", "#23334C", "#33343A"];
+  var tones = ["#7A5C4C", "#59634E", "#4A4961", "#23334C", "#33343A", "#2F5D50", "#1B4D3E"];
   var current = 0;
   var timer = null;
   var paused = false;
@@ -407,7 +439,10 @@
   function renderBook(id) {
     var b = BOOKS[id];
     if (!b) return "";
-    var status = id === "gh1932" ? STATUS_1932 : id === "aimath1" ? STATUS_AIMATH1 : STATUS_DEFAULT;
+    var status =
+      b.status ||
+      (id === "gh1932" ? STATUS_1932 : id === "aimath1" ? STATUS_AIMATH1 : STATUS_DEFAULT);
+    var statusTitle = b.statusTitle || (id === "aimath1" ? "교보문고 퍼플 신청 완료" : "출간 준비 중");
     var meta = b.meta.map(function (row) {
       return "<div><dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd></div>";
     }).join("");
@@ -431,7 +466,7 @@
           "<h4>" + esc(b.tocTitle) + "</h4>" +
           '<ul class="toc">' + toc + "</ul>" +
           '<div class="status-box">' +
-            "<strong>" + (id === "aimath1" ? "교보문고 퍼플 신청 완료" : "출간 준비 중") + "</strong>" +
+            "<strong>" + esc(statusTitle) + "</strong>" +
             "<p>" + esc(status) + "</p>" +
             '<p style="margin-top:8px"><a href="' + BLOG + '" target="_blank" rel="noopener">블로그에서 출간 소식 보기 →</a></p>' +
           "</div>" +
