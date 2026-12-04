@@ -329,7 +329,7 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
   var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dots .dot"));
   var themeMeta = document.getElementById("theme-color");
-  var tones = ["#7A5C4C", "#59634E", "#4A4961", "#23334C", "#1B3630", "#33343A", "#2F5D50", "#1B4D3E"];
+  var tones = ["#2F5D50", "#33343A", "#1B4D3E", "#1B3630", "#23334C", "#4A4961", "#59634E", "#7A5C4C"];
   var current = 0;
   var timer = null;
   var paused = false;
