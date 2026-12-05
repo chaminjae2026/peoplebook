@@ -2064,6 +2064,146 @@ dialog::backdrop {
   color: var(--blue);
 }
 
+/* ---------- 교재 구입 안내 ---------- */
+
+.buy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.buy-card {
+  padding: 26px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.buy-no {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+
+.buy-card h3 {
+  margin-top: 8px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.buy-desc {
+  margin-top: 8px;
+  font-size: 13.4px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.buy-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 12.6px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.buy-list li {
+  position: relative;
+  padding-left: 11px;
+}
+
+.buy-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.66em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.buy-list b {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.buy-notice {
+  margin-top: 24px;
+  padding: 26px 28px;
+  border: 1.5px solid #e2b3ba;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fdf4f5 0%, #fbe9ec 100%);
+}
+
+.buy-notice-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #8d1226;
+}
+
+.buy-notice-main {
+  margin-top: 9px;
+  font-size: clamp(1.08rem, 2.2vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: #6a101c;
+}
+
+.buy-notice-main .mark {
+  padding: 0 2px;
+  background: linear-gradient(transparent 58%, #f3c9d0 58%);
+}
+
+.buy-notice-sub {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #7c4b52;
+}
+
+/* ---------- 도서 상세 창 — 출력용 PDF 안내 ---------- */
+
+.pdf-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1.5px solid #e2b3ba;
+  border-radius: 14px;
+  background: #fdf4f5;
+}
+
+.pdf-note strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8d1226;
+}
+
+.pdf-note p {
+  margin: 6px 0 0;
+  font-size: 13.4px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #6a101c;
+}
+
+.pdf-note span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.2px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #7c4b52;
+}
+
 dialog.lightbox {
   padding: 0;
   border: 0;
@@ -2130,6 +2270,19 @@ html:not(.js) .reveal {
   .book-grid {
     grid-template-columns: 1fr 1fr;
     gap: 14px;
+  }
+
+  .buy-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .buy-card {
+    padding: 22px 20px 20px;
+  }
+
+  .buy-notice {
+    padding: 22px 20px;
   }
   .about-grid {
     grid-template-columns: 1fr;
