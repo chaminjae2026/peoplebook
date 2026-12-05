@@ -1234,7 +1234,7 @@ h2 {
 
 .dream-mark {
   font-style: normal;
-  background: linear-gradient(transparent 60%, var(--yellow) 60%);
+  background: linear-gradient(transparent 68%, var(--yellow) 68%);
   padding: 0 0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -2837,7 +2837,11 @@ html:not(.js) .reveal {
   }
 
   .dream-point p:last-child {
-    font-size: 14.4px;
+    font-size: 15px;
+  }
+
+  .step p:last-child {
+    font-size: 14.6px;
   }
 
   .submit-lead,
