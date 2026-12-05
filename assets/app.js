@@ -1135,4 +1135,84 @@
       track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+
+  /* ---------- 작가 모집 공유 링크 ---------- */
+  var WRITER_URL = "https://chaminjae.or.kr/peoplebook/writer/";
+  var WRITER_TITLE = "작가의 꿈, 도서출판 피플이 이루어드리겠습니다";
+  var WRITER_TEXT =
+    "꼬마 작가 일기장, 소중한 육아일기, 학생 수행평가 기록, 원장님·선생님 이야기까지 한 권의 책으로 만들어 드립니다.";
+
+  var toastEl = null;
+  var toastTimer = 0;
+
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "pb-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    window.clearTimeout(toastTimer);
+    void toastEl.offsetWidth;
+    toastEl.classList.add("is-on");
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("is-on");
+    }, 2800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyLink(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () {
+          return true;
+        },
+        function () {
+          return legacyCopy(text);
+        }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  var shareCopy = document.querySelector("[data-writer-share]");
+  if (shareCopy) {
+    shareCopy.addEventListener("click", function () {
+      // 손가락으로 쓰는 기기(휴대폰·태블릿)에서는 공유 시트도 함께 띄웁니다.
+      if (navigator.share && navigator.maxTouchPoints > 0) {
+        try {
+          navigator
+            .share({ title: WRITER_TITLE, text: WRITER_TEXT, url: WRITER_URL })
+            .catch(function () {});
+        } catch (err) {}
+      }
+      copyLink(WRITER_URL).then(function (ok) {
+        if (!ok) {
+          window.prompt("아래 주소를 길게 눌러 복사해 주세요.", WRITER_URL);
+          return;
+        }
+        showToast("작가 모집 링크가 복사되었어요");
+      });
+    });
+  }
 })();

@@ -25,8 +25,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="assets/style.css?v=20261206e">
+<link rel="stylesheet" href="assets/style.css?v=20261206f">
 <script>document.documentElement.classList.add('js');</script>
+<script>
+  /* 공유 링크(#program 등)로 들어올 때 화면이 길게 미끄러지지 않도록, 첫 이동만 즉시 합니다. */
+  if (window.location.hash) {
+    var htmlEl = document.documentElement;
+    htmlEl.style.scrollBehavior = "auto";
+    window.setTimeout(function () { htmlEl.style.scrollBehavior = ""; }, 900);
+  }
+</script>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}.hero-slide{position:relative !important;opacity:1 !important}.hero-slide + .hero-slide{margin-top:40px}</style></noscript>
 </head>
 <body>
@@ -806,12 +814,25 @@
     <div class="wrap">
       <div class="dream-head reveal">
         <p class="eyebrow">Writer's dream · 작가 모집</p>
-        <h2>작가의 꿈,<br class="br-m"> 도서출판 피플이<br class="br-m"> <em class="dream-mark">이루어드리겠습니다</em></h2>
+        <h2>작가의 꿈,<br class="br-m"> 도서출판 피플이<br class="br-m"><br class="br-w"> <em class="dream-mark">이루어드리겠습니다</em></h2>
         <p class="dream-sub">꼬마 작가부터 어르신의 인생 이야기까지</p>
         <p class="dream-lead">
           서랍 속 일기장과 평생의 이야기, 현장에서 쌓은 노하우를 한 권의 품격 있는 책으로 담아 드립니다.
           기획부터 디자인·유통·홍보까지 함께합니다.
         </p>
+
+        <!-- 작가 모집 공유 · 홈 이동 -->
+        <div class="dream-share">
+          <button class="dream-share-btn dream-share-btn--copy" type="button" id="dream-share-copy" data-writer-share>
+            <span class="dream-share-ico" aria-hidden="true">🔗</span>
+            <span>작가 모집 링크 복사</span>
+          </button>
+          <a class="dream-share-btn dream-share-btn--home" href="#top">
+            <span class="dream-share-ico" aria-hidden="true">📚</span>
+            <span>도서출판 피플 홈 보기</span>
+          </a>
+          <p class="dream-share-note">주변에 작가를 꿈꾸는 분들께 이 링크를 보내 보세요.</p>
+        </div>
       </div>
 
       <ul class="dream-cards">
@@ -1148,6 +1169,6 @@
   <img id="lightbox-img" src="" alt="">
 </dialog>
 
-<script src="assets/app.js?v=20261206b"></script>
+<script src="assets/app.js?v=20261206f"></script>
 </body>
 </html>

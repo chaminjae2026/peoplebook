@@ -2,7 +2,8 @@
 
 사람의 이야기를 담아 책으로 잇는 출판 공간, 도서출판 피플의 공식 홈페이지입니다.
 
-- 주소: https://chaminjae2026.github.io/peoplebook/
+- 주소: https://chaminjae2026.github.io/peoplebook/ (→ https://chaminjae.or.kr/peoplebook/)
+- 작가 모집 공유 링크: https://chaminjae.or.kr/peoplebook/writer/
 - 공식 블로그: https://blog.naver.com/peoplebook_kr
 - 문의: peoplebooks.office@gmail.com
 
@@ -24,9 +25,10 @@
 
 ## 구조
 
-- `index.html` — 한 페이지 구성 (대문 · 출판사 소개 · 최신작 · 도서출판 피플의 책들 · 책 속 한 장 · 교재 구입 안내 · 채널 · 문의)
-- `assets/style.css` — 화면 스타일
-- `assets/app.js` — 책 상세 창(대화상자, 책 속 미리보기 포함)과 지면 확대 보기
-- `assets/img/` — 표지·지면 이미지 (웹용으로 줄여서 넣었습니다)
+- `index.html` — 한 페이지 구성 (대문 · 출판사 소개 · 최신작 · 도서출판 피플의 책들 · 책 속 한 장 · 교재 구입 안내 · 채널 · 작가 모집 · 문의)
+- `writer/index.html` — 작가 모집 공유용 바로가기 (`https://chaminjae.or.kr/peoplebook/writer/`). 카카오톡·문자 미리보기 메타를 싣고, 열면 `#program`(작가 모집)으로 바로 이동합니다
+- `assets/style.css` — 화면 스타일 (작가 모집 공유 버튼·토스트 포함)
+- `assets/app.js` — 책 상세 창(대화상자, 책 속 미리보기 포함), 지면 확대 보기, 작가 모집 공유 링크 복사·공유 시트
+- `assets/img/` — 표지·지면 이미지, 작가 모집 공유 카드 `og-writer.jpg` (1200×630)
 
 책 표지와 지면 이미지의 저작권은 도서출판 피플에 있습니다. 무단 복제·전재를 금합니다.
