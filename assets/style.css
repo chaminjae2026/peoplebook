@@ -1272,8 +1272,8 @@ h2 {
 .dream-cards {
   margin-top: clamp(30px, 4vw, 46px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(14px, 1.6vw, 20px);
 }
 
 .dream-card {
@@ -1306,9 +1306,10 @@ h2 {
 }
 
 .dream-card p:last-child {
-  margin-top: 11px;
-  font-size: 14.6px;
-  line-height: 1.8;
+  margin-top: 14px;
+  font-size: clamp(19px, 1.2vw + 12px, 28px);
+  line-height: 1.7;
+  letter-spacing: -0.02em;
   color: var(--ink-2);
 }
 
@@ -2824,6 +2825,35 @@ html:not(.js) .reveal {
   }
 }
 
+/* 모바일 — 작가 카드는 두 장씩 짝을 지어 두되, 글자가 좁아지지 않게 여백을 줄입니다 */
+@media (max-width: 560px) {
+  .dream-cards {
+    gap: 12px;
+  }
+
+  .dream-card {
+    padding: 16px 15px 20px;
+    border-radius: 16px;
+  }
+
+  .dream-tag {
+    padding: 4px 9px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .dream-card h3 {
+    margin-top: 11px;
+    font-size: 1rem;
+  }
+
+  .dream-card p:last-child {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 1.62;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1080px) {
@@ -2957,7 +2987,6 @@ html:not(.js) .reveal {
 
   .promise-grid,
   .channel-grid,
-  .dream-cards,
   .dream-points {
     grid-template-columns: 1fr;
   }
@@ -3149,7 +3178,7 @@ html:not(.js) .reveal {
   }
 
   .dream-card p:last-child {
-    font-size: 15.2px;
+    font-size: clamp(18px, 1.2vw + 12px, 22px);
   }
 
   .dream-point p:last-child {
