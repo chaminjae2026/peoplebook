@@ -1249,8 +1249,9 @@
     return b.shareTitle || b.title;
   }
 
+  /* 공유 링크는 책별 미리보기(OG) 페이지로 보냅니다. 그 페이지가 ?book=id 로 넘겨 줍니다. */
   function bookUrl(id) {
-    return SITE + "?book=" + encodeURIComponent(id);
+    return SITE + "book/" + encodeURIComponent(id) + "/";
   }
 
   function bookShareText(id) {
@@ -1264,7 +1265,7 @@
   }
 
   var SERIES_TITLE = "《AI를 지휘하는 수학》 1·2·3 시리즈 — 도서출판 피플";
-  var SERIES_URL = SITE + "#series";
+  var SERIES_URL = SITE + "series/";
   var SERIES_TEXT = [
     "📚 《AI를 지휘하는 수학》 1·2·3 시리즈 (입문 · 기본 · 심화) — 도서출판 피플",
     "▶ 시리즈 자세히 보기: " + SERIES_URL,
