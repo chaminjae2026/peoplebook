@@ -3,11 +3,13 @@
   "use strict";
 
   var BLOG = "https://blog.naver.com/peoplebook_kr";
+  var SITE = "https://chaminjae.or.kr/peoplebook/";
 
   var BOOKS = {
     maeum1: {
       kicker: "마음 씨앗 ① · 초등 저학년 인성·글쓰기",
       title: "나를 사랑하는 첫걸음",
+      shareTitle: "마음 씨앗 ① 나를 사랑하는 첫걸음",
       sub: "매일 한 줄 쓰고 마음 키우기",
       cover: "assets/img/cover-maeum1.jpg",
       coverAlt: "《마음 씨앗 ① 나를 사랑하는 첫걸음》 표지",
@@ -37,6 +39,7 @@
     maeum2: {
       kicker: "마음 씨앗 ② · 초등 저학년 인성·글쓰기",
       title: "너와 함께 웃는 하루",
+      shareTitle: "마음 씨앗 ② 너와 함께 웃는 하루",
       sub: "매일 한 줄 쓰고 마음 키우기",
       cover: "assets/img/cover-maeum2.jpg",
       coverAlt: "《마음 씨앗 ② 너와 함께 웃는 하루》 표지",
@@ -151,6 +154,7 @@
   BOOKS.aimath1 = {
     kicker: "1권 [입문편] · 수학 개념 교양서",
     title: "AI를 지휘하는 수학 1",
+    shareTitle: "AI를 지휘하는 수학 1 : 계산을 넘어 개념으로",
     sub: "계산을 넘어 개념으로 — 수학 학원 가기 전에 먼저 읽는 한 권",
     cover: "assets/img/cover-aimath1.jpg",
     coverAlt: "《AI를 지휘하는 수학 1 : 계산을 넘어 개념으로》 표지",
@@ -183,6 +187,7 @@
   BOOKS.aimath2 = {
     kicker: "《AI를 지휘하는 수학》 2권 [기본편] · 수학 개념 교양서",
     title: "AI를 지휘하는 수학 2",
+    shareTitle: "AI를 지휘하는 수학 2 : 숫자를 넘어 논리로",
     sub: "숫자를 넘어 논리로 — 문자와 함수, 증명과 확률로 세우는 중등 수학의 뼈대",
     cover: "assets/img/cover-aimath2.jpg",
     coverAlt: "《AI를 지휘하는 수학 2 : 숫자를 넘어 논리로》 표지 — 네이비 바탕에 금색 이중 테두리와 수학 2",
@@ -224,6 +229,7 @@
   BOOKS.aimath3 = {
     kicker: "《AI를 지휘하는 수학》 3권 [심화편] · 수학 개념 교양서",
     title: "AI를 지휘하는 수학 3",
+    shareTitle: "AI를 지휘하는 수학 3 : 멈춤이 아닌 변화로",
     sub: "멈춤이 아닌 변화로 — 지수에서 미적분, 벡터·행렬까지 변화와 무한을 읽는 눈",
     cover: "assets/img/cover-aimath3.jpg",
     coverAlt: "《AI를 지휘하는 수학 3 : 멈춤이 아닌 변화로》 표지 — 버건디 바탕에 금색 이중 테두리와 수학 3",
@@ -788,6 +794,19 @@
         "</div>"
       : "";
 
+    var share =
+      '<div class="dl-share">' +
+        '<button class="dl-share-main" type="button" data-share-book="' + esc(id) + '" aria-label="' + esc(b.shareTitle || b.title) + ' 링크 보내기">' +
+          '<span aria-hidden="true">🔗</span><span>이 책 링크 보내기</span>' +
+        "</button>" +
+        '<div class="dl-share-links">' +
+          '<button type="button" data-copy-book="' + esc(id) + '" aria-label="이 책 링크만 복사"><span aria-hidden="true">📘</span>이 책 링크</button>' +
+          '<a href="' + SITE + '" target="_blank" rel="noopener"><span aria-hidden="true">🏠</span>피플 홈페이지</a>' +
+          '<a href="' + BLOG + '" target="_blank" rel="noopener"><span aria-hidden="true">📝</span>피플 블로그</a>' +
+        "</div>" +
+        '<p class="dl-share-note">누르면 책 소개 링크와 함께 도서출판 피플 홈페이지·블로그 주소가 한 번에 복사됩니다. 카카오톡·문자에 붙여 보내세요.</p>' +
+      "</div>";
+
     return (
       '<div class="dialog-scroll">' +
         '<button class="dialog-close" data-close aria-label="닫기">✕</button>' +
@@ -797,6 +816,7 @@
             '<p class="dialog-kicker">' + esc(b.kicker) + "</p>" +
             '<h3 id="bd-title">' + esc(b.title) + "</h3>" +
             '<p class="dialog-sub">' + esc(b.sub) + "</p>" +
+            share +
             '<dl class="detail-list">' + meta + "</dl>" +
           "</div>" +
         "</div>" +
@@ -825,6 +845,7 @@
     dialog.showModal();
     dialogOpen = true;
     stopAuto();
+    setUrlBook(id);
     var closeBtn = dialog.querySelector(".dialog-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -852,6 +873,7 @@
       dialog.innerHTML = "";
       dialogOpen = false;
       startAuto();
+      setUrlBook("");
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     });
     dialog.addEventListener("click", function (e) {
@@ -1153,8 +1175,10 @@
       toastEl.className = "pb-toast";
       toastEl.setAttribute("role", "status");
       toastEl.setAttribute("aria-live", "polite");
-      document.body.appendChild(toastEl);
     }
+    /* 책 상세 창은 브라우저 최상위 층에 그려지므로, 열려 있을 때는 그 안에 넣어야 가리지 않습니다. */
+    var host = dialog && dialog.open ? dialog : document.body;
+    if (toastEl.parentNode !== host) host.appendChild(toastEl);
     toastEl.textContent = msg;
     window.clearTimeout(toastTimer);
     void toastEl.offsetWidth;
@@ -1216,5 +1240,118 @@
         showToast("작가 모집 링크가 복사되었어요");
       });
     });
+  }
+
+  /* ---------- 책·시리즈 링크 보내기 ---------- */
+  function bookShareTitle(id) {
+    var b = BOOKS[id];
+    if (!b) return "";
+    return b.shareTitle || b.title;
+  }
+
+  function bookUrl(id) {
+    return SITE + "?book=" + encodeURIComponent(id);
+  }
+
+  function bookShareText(id) {
+    return [
+      "📘 《" + bookShareTitle(id) + "》 — 도서출판 피플",
+      "▶ 책 자세히 보기: " + bookUrl(id),
+      "",
+      "🏠 도서출판 피플 홈페이지: " + SITE,
+      "📝 도서출판 피플 블로그: " + BLOG
+    ].join("\n");
+  }
+
+  var SERIES_TITLE = "《AI를 지휘하는 수학》 1·2·3 시리즈 — 도서출판 피플";
+  var SERIES_URL = SITE + "#series";
+  var SERIES_TEXT = [
+    "📚 《AI를 지휘하는 수학》 1·2·3 시리즈 (입문 · 기본 · 심화) — 도서출판 피플",
+    "▶ 시리즈 자세히 보기: " + SERIES_URL,
+    "",
+    "🏠 도서출판 피플 홈페이지: " + SITE,
+    "📝 도서출판 피플 블로그: " + BLOG
+  ].join("\n");
+
+  function copyShareText(text, doneMsg) {
+    copyLink(text).then(function (ok) {
+      if (!ok) {
+        window.prompt("아래 내용을 길게 눌러 복사해 주세요.", text);
+        return;
+      }
+      showToast(doneMsg);
+    });
+  }
+
+  /* 손가락으로 쓰는 기기에서는 공유 시트를 먼저 열고, 아니면 복사합니다. */
+  function shareOrCopy(title, text, doneMsg) {
+    if (navigator.share && navigator.maxTouchPoints > 0) {
+      try {
+        navigator.share({ title: title, text: text }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyShareText(text, doneMsg);
+        });
+        return;
+      } catch (err) {}
+    }
+    copyShareText(text, doneMsg);
+  }
+
+  document.addEventListener("click", function (e) {
+    var shareBtn = e.target.closest("[data-share-book]");
+    if (shareBtn) {
+      e.preventDefault();
+      var id = shareBtn.getAttribute("data-share-book");
+      if (!BOOKS[id]) return;
+      shareOrCopy(
+        "《" + bookShareTitle(id) + "》 — 도서출판 피플",
+        bookShareText(id),
+        "책 링크와 홈페이지·블로그 주소를 복사했어요"
+      );
+      return;
+    }
+
+    var copyBtn = e.target.closest("[data-copy-book]");
+    if (copyBtn) {
+      e.preventDefault();
+      var cid = copyBtn.getAttribute("data-copy-book");
+      if (!BOOKS[cid]) return;
+      copyShareText(bookUrl(cid), "이 책 링크를 복사했어요");
+      return;
+    }
+
+    var seriesBtn = e.target.closest("[data-share-series]");
+    if (seriesBtn) {
+      e.preventDefault();
+      shareOrCopy(SERIES_TITLE, SERIES_TEXT, "시리즈 링크와 홈페이지·블로그 주소를 복사했어요");
+    }
+  });
+
+  /* ---------- 책 딥링크 · ?book=id ---------- */
+  function urlBookId() {
+    var m = /[?&]book=([^&#]+)/.exec(window.location.search || "");
+    if (!m) return "";
+    try {
+      return decodeURIComponent(m[1]);
+    } catch (err) {
+      return m[1];
+    }
+  }
+
+  function setUrlBook(id) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var next = id
+        ? window.location.pathname + "?book=" + encodeURIComponent(id)
+        : window.location.pathname + (window.location.hash || "");
+      window.history.replaceState(null, "", next);
+    } catch (err) {}
+  }
+
+  var firstBook = urlBookId();
+  if (firstBook && BOOKS[firstBook] && dialog) {
+    window.setTimeout(function () {
+      openBook(firstBook);
+    }, 80);
   }
 })();
