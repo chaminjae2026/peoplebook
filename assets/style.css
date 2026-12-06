@@ -2888,6 +2888,21 @@ html:not(.js) .reveal {
   color: #f1e2c2;
 }
 
+.sf-photo {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.8);
+}
+
+.sf-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .sf-copy {
   margin-top: 10px;
   max-width: 640px;
@@ -3808,6 +3823,17 @@ html:not(.js) .reveal {
   .hero-set-note {
     margin-top: 12px;
     font-size: 11.5px;
+  }
+}
+
+@media (max-width: 733px) {
+  /* 모바일 — 사진을 카드 폭 끝까지 꽉 차게 */
+  .sf-photo {
+    margin-left: -22px;
+    margin-right: -22px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
   }
 }
 
