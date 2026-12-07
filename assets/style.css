@@ -3925,3 +3925,44 @@ html:not(.js) .reveal {
     padding-top: 10px;
   }
 }
+
+/* ============ 《마음 씨앗》 아이와 함께 읽는 활용법 영상 링크 (2026-12-08) ============ */
+.series-video-link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+  padding: 14px 18px;
+  border: 1px solid #efd9cf;
+  border-radius: 14px;
+  background: #fbf1ec;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .18s var(--ease), transform .18s var(--ease), background .18s var(--ease);
+}
+.series-video-link:hover {
+  border-color: #db7458;
+  background: #f8e8e0;
+  transform: translateY(-1px);
+}
+.series-video-link .sv-play {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #db7458;
+  color: #fff9f4;
+  display: grid; place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  padding-left: 3px;
+}
+.series-video-link .sv-copy { display: grid; gap: 2px; line-height: 1.45; }
+.series-video-link .sv-copy b { font-size: 15px; letter-spacing: -.02em; }
+.series-video-link .sv-copy span { font-size: 12.6px; color: var(--muted); }
+.series-video-link .sv-arrow { margin-left: auto; color: #db7458; font-size: 17px; }
+@media (max-width: 620px) {
+  .series-video-link { padding: 12px 14px; gap: 11px; }
+  .series-video-link .sv-play { width: 34px; height: 34px; font-size: 11px; }
+  .series-video-link .sv-copy b { font-size: 14px; }
+}
