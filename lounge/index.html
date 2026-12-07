@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원장님 전용 라운지 | 도서출판 피플</title>
+<meta name="description" content="협력 원장님 전용 라운지 — 학원 전용 표지 신청, 교재별 진도표와 수업 활용 팁.">
+<meta name="theme-color" content="#690F1B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://chaminjae.or.kr/peoplebook/lounge/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도서출판 피플">
+<meta property="og:title" content="원장님 전용 라운지 | 도서출판 피플">
+<meta property="og:description" content="협력 원장님께 발급된 전용 비밀번호로 들어오세요. 전용 표지 신청 · 학원별 진도표 · 수업 팁.">
+<meta property="og:url" content="https://chaminjae.or.kr/peoplebook/lounge/">
+<meta property="og:image" content="https://chaminjae.or.kr/peoplebook/assets/img/og-lounge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23690F1B'/%3E%3Crect x='13' y='18' width='8' height='30' rx='2' fill='%23fff'/%3E%3Crect x='25' y='13' width='8' height='35' rx='2' fill='%23fff'/%3E%3Crect x='37' y='21' width='8' height='27' rx='2' fill='%23fff'/%3E%3Crect x='49' y='26' width='5' height='22' rx='2' fill='%23D9B978'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  :root{
+    --crimson:#690F1B; --gold:#B08A3E; --gold-l:#D9B978;
+    --ivory:#FBF7F0; --ivory-2:#F4EBDD; --card:#fff;
+    --ink:#241F1C; --ink2:#4A423C; --muted:#7A7069; --line:#E7DCCB;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ivory); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    letter-spacing:-0.02em; word-break:keep-all; -webkit-font-smoothing:antialiased; line-height:1.62;
+  }
+  a{color:inherit}
+  .wrap{width:100%; max-width:680px; margin:0 auto; padding:0 20px}
+  .band{height:6px; background:var(--gold)}
+  h1,h2,h3{letter-spacing:-0.045em}
+
+  /* ── 잠금 화면 ── */
+  #gate{min-height:100vh; display:flex; flex-direction:column}
+  .gate-top{background:var(--crimson); color:#F6EBDA; padding:34px 0 40px}
+  .gate-brand{display:flex; align-items:center; gap:9px; text-decoration:none; color:#fff}
+  .gate-brand svg{width:22px;height:22px}
+  .gate-brand b{font-size:15px; font-weight:800}
+  .gate-brand span{display:block; font-size:8.5px; letter-spacing:.16em; color:#C9A98E; font-weight:700}
+  .gate-lock{margin:26px 0 0; font-size:34px; line-height:1}
+  .gate-top h1{font-size:23px; margin:14px 0 0; color:#fff; line-height:1.4}
+  .gate-top p{margin:9px 0 0; font-size:13.5px; color:#E7D6C4; line-height:1.6}
+  .gate-body{padding:26px 0 40px; flex:1}
+  .gate-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 18px 22px;
+    box-shadow:0 2px 16px rgba(105,15,27,.07)}
+  label{display:block; font-size:12.5px; font-weight:800; color:var(--ink2); margin-bottom:7px}
+  input[type=password],input[type=text],input[type=tel],input[type=email],textarea,select{
+    width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+    background:#FFFDFA; border:1.5px solid #E2D2BC; border-radius:11px; padding:13px 14px;
+    min-height:50px; letter-spacing:-0.01em;
+  }
+  input:focus,textarea:focus,select:focus{outline:none; border-color:var(--crimson); box-shadow:0 0 0 3px rgba(105,15,27,.08)}
+  .btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px;
+    border-radius:12px; border:0; font-family:inherit; font-size:15px; font-weight:800; letter-spacing:-0.03em;
+    cursor:pointer; text-decoration:none; padding:0 16px}
+  .btn-crimson{background:var(--crimson); color:#fff}
+  .btn-gold{background:var(--gold-l); color:#3A1B12}
+  .btn-line{background:#fff; color:var(--crimson); border:1.5px solid #E2D2BC}
+  .btn:active{transform:translateY(1px)}
+  .gate-msg{margin:10px 0 0; font-size:12.5px; min-height:18px; color:#B3261E; font-weight:700}
+  .gate-hint{margin:14px 0 0; font-size:11.5px; color:var(--muted); line-height:1.65}
+  .shake{animation:sh .3s}
+  @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .gate-foot{padding:0 0 34px; font-size:11.5px; color:var(--muted); line-height:1.7}
+  .gate-foot a{color:var(--crimson); font-weight:700; text-decoration:none}
+
+  /* ── 라운지 ── */
+  [hidden]{display:none !important}
+  .lhead{position:sticky; top:0; z-index:20; background:var(--crimson); color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .lhead .wrap{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:52px}
+  .lhead b{font-size:14px; font-weight:800}
+  .lhead .out{font-size:11.5px; color:#EBD9C8; background:transparent; border:1px solid rgba(217,185,120,.45);
+    border-radius:999px; padding:6px 12px; font-family:inherit; cursor:pointer}
+  .lhero{background:var(--crimson); color:var(--ivory); padding:22px 0 30px}
+  .lhero h1{font-size:22px; margin:0; color:#fff; line-height:1.4}
+  .lhero p{margin:9px 0 0; font-size:13.5px; color:#E7D6C4; line-height:1.65}
+  .chips{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .chip{font-size:12.5px; font-weight:700; color:#3A1B12; background:var(--gold-l); border-radius:999px;
+    padding:9px 14px; text-decoration:none}
+  .chip.ghost{background:transparent; color:#EBD9C8; border:1px solid rgba(235,217,200,.4)}
+
+  section{padding:30px 0 0}
+  .sec-kicker{font-size:10.5px; font-weight:800; letter-spacing:.16em; color:var(--gold); margin:0}
+  h2{font-size:19px; margin:6px 0 0; line-height:1.4}
+  .sec-sub{margin:8px 0 0; font-size:13px; color:var(--muted); line-height:1.65}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px}
+
+  /* 폼 */
+  form .field{margin-top:13px}
+  form .row{display:grid; gap:13px}
+  .hint{font-size:11px; color:var(--muted); margin:5px 0 0; line-height:1.5}
+  .checks{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:2px}
+  .checks label{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--ink2);
+    background:#FFFDFA; border:1.5px solid #E2D2BC; border-radius:10px; padding:10px 11px; margin:0; min-height:44px}
+  .checks input{width:17px; height:17px; accent-color:#690F1B; margin:0; flex:none}
+  .checks label.on{border-color:var(--crimson); background:#FBF2EE}
+  textarea{min-height:96px; resize:vertical; line-height:1.6}
+  .form-msg{margin:12px 0 0; font-size:12.5px; font-weight:700; min-height:18px}
+  .form-msg.ok{color:#1B6B3A}
+  .form-msg.err{color:#B3261E}
+  .logo-note{margin-top:14px; background:var(--ivory-2); border:1px solid #EBDCC6; border-radius:12px; padding:14px 14px 15px}
+  .logo-note b{font-size:13px; color:var(--crimson)}
+  .logo-note p{margin:5px 0 10px; font-size:12px; color:var(--ink2); line-height:1.6}
+  .logo-note .btn{min-height:46px; font-size:13.5px}
+
+  /* 진도표 */
+  .tt{width:100%; border-collapse:collapse; font-size:12px}
+  .tt caption{text-align:left; font-size:12.5px; font-weight:800; color:var(--crimson); padding:0 0 8px}
+  .tt th,.tt td{padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  .tt thead th{background:var(--ivory-2); color:var(--crimson); font-size:11px; font-weight:800; letter-spacing:-0.01em}
+  .tt td:first-child{white-space:nowrap; color:var(--gold); font-weight:800; font-size:11px}
+  .tt td.n{white-space:nowrap; color:var(--ink2); font-weight:700}
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; background:#fff}
+  .tips{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+  .tips li{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px; font-size:12.8px; color:var(--ink2); line-height:1.62}
+  .tips li b{color:var(--crimson); display:block; font-size:13px; margin-bottom:2px}
+  .books{display:grid; gap:10px; margin-top:12px}
+  .book{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px}
+  .book b{font-size:13.5px; color:var(--crimson)}
+  .book .k{display:block; font-size:11px; color:var(--gold); font-weight:800; letter-spacing:.02em; margin-bottom:3px}
+  .book p{margin:5px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.62}
+  .lfoot{padding:30px 0 44px; font-size:11.5px; color:var(--muted); line-height:1.8}
+  .lfoot a{color:var(--crimson); font-weight:700; text-decoration:none}
+  .lfoot .fl{display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:12px}
+  @media (min-width:600px){
+    .gate-top h1{font-size:26px}
+    .lhero h1{font-size:26px}
+    form .row.two{grid-template-columns:1fr 1fr}
+    .books{grid-template-columns:1fr 1fr}
+    .lhero{padding-bottom:34px}
+  }
+</style>
+</head>
+<body>
+<div class="band"></div>
+
+<!-- ══ 잠금 화면 ══ -->
+<div id="gate">
+  <div class="gate-top">
+    <div class="wrap">
+      <a class="gate-brand" href="../" aria-label="도서출판 피플 홈으로">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="4.4" height="15" rx="1.4" fill="#fff"/><rect x="9.4" y="5" width="4.4" height="19" rx="1.4" fill="#fff"/><rect x="15.8" y="11" width="4.4" height="13" rx="1.4" fill="#fff"/><rect x="22.2" y="15" width="3.2" height="9" rx="1.2" fill="#D9B978"/></svg>
+        <span><b>도서출판 피플</b><span>PEOPLE BOOKS</span></span>
+      </a>
+      <div class="gate-lock" aria-hidden="true">🔒</div>
+      <h1>원장님 전용 라운지</h1>
+      <p>협력 원장님께 발급된 전용 비밀번호를 입력해 주세요.<br>문의: 총괄이사 최금란 010-2255-5841</p>
+    </div>
+  </div>
+
+  <div class="gate-body">
+    <div class="wrap">
+      <form class="gate-card" id="gate-form" autocomplete="off">
+        <label for="pw">전용 비밀번호</label>
+        <input id="pw" name="pw" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="비밀번호를 입력해 주세요">
+        <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+        <div style="margin-top:12px"><button class="btn btn-crimson" type="submit">라운지 들어가기</button></div>
+        <p class="gate-hint">비밀번호를 잊으셨으면 010-2255-5841로 전화 주시면 바로 알려 드립니다.<br>
+          이 페이지는 협력 원장님을 위한 안내 공간입니다.</p>
+      </form>
+
+      <div class="gate-foot" style="padding-top:26px">
+        <a href="../academy-partner/">← 학원 협력 안내로 돌아가기</a> &nbsp;·&nbsp; <a href="../">도서출판 피플 홈</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 라운지 본문 ══ -->
+<div id="inside" hidden>
+  <div class="lhead">
+    <div class="wrap">
+      <b>🔒 원장님 전용 라운지</b>
+      <button class="out" id="logout" type="button">나가기</button>
+    </div>
+  </div>
+
+  <div class="lhero">
+    <div class="wrap">
+      <h1>어서 오세요, 원장님.</h1>
+      <p>학원 전용 표지를 신청하시고, 교재별 진도표와 수업 팁을 가져가세요.<br>필요하신 것이 있으면 언제든 010-2255-5841로 연락 주십시오.</p>
+      <div class="chips">
+        <a class="chip" href="#cover-order">표지 신청</a>
+        <a class="chip ghost" href="#tips">수업 팁 · 진도표</a>
+        <a class="chip ghost" href="../academy-partner/">협력 안내</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ① 표지 신청 -->
+    <section id="cover-order">
+      <p class="sec-kicker">01 · COVER</p>
+      <h2>우리 학원 전용 표지 신청</h2>
+      <p class="sec-sub">학원 이름과 로고를 넣은 표지 시안을 2~3일 안에 보내 드립니다. 아래 내용만 적어 주시면 됩니다.</p>
+
+      <form class="card" id="cover-form" style="padding:18px 16px 20px;margin-top:14px" novalidate>
+        <div class="field">
+          <label for="c-name">학원명 <span style="color:#B3261E">*</span></label>
+          <input id="c-name" type="text" placeholder="예) ○○국어학원" required>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label for="c-owner">원장님 성함 <span style="color:#B3261E">*</span></label>
+            <input id="c-owner" type="text" placeholder="예) 김○○" required>
+          </div>
+          <div class="field">
+            <label for="c-phone">연락처 <span style="color:#B3261E">*</span></label>
+            <input id="c-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-email">이메일 <span style="color:#B3261E">*</span></label>
+          <input id="c-email" type="email" inputmode="email" placeholder="시안을 받으실 메일 주소" required>
+        </div>
+
+        <div class="field">
+          <label>희망 교재 <span style="font-weight:600;color:#7A7069">(여러 개 고르셔도 됩니다)</span></label>
+          <div class="checks" id="c-books">
+            <label><input type="checkbox" value="수능국어 워크북 1편 (비문학 ① 인문·사회·법)">수능국어 1편</label>
+            <label><input type="checkbox" value="수능국어 워크북 2편 (비문학 ② 경제·금융)">수능국어 2편</label>
+            <label><input type="checkbox" value="수능국어 워크북 3편 (비문학 ③ 과학·기술·AI)">수능국어 3편</label>
+            <label><input type="checkbox" value="수능국어 워크북 4편 (비문학 ④ 예술·매체)">수능국어 4편</label>
+            <label><input type="checkbox" value="수능국어 워크북 5편 (문학 ① 고전시가·현대시)">수능국어 5편</label>
+            <label><input type="checkbox" value="수능국어 워크북 6편 (문학 ② 고전소설·현대소설)">수능국어 6편</label>
+            <label><input type="checkbox" value="수능국어 워크북 7편 (문법 기초)">수능국어 7편</label>
+            <label><input type="checkbox" value="수능국어 워크북 8편 (화법·작문 실전)">수능국어 8편</label>
+            <label><input type="checkbox" value="수능국어 워크북 전 8편 세트">1~8편 전체</label>
+            <label><input type="checkbox" value="다른 교재 (파닉스·길라잡이·AI수학·중1과학 등)">다른 교재</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-memo">표지에 넣을 글귀·요청 사항</label>
+          <textarea id="c-memo" placeholder="예) 학원명은 한글 ‘○○국어’, 아래에 ‘원장 김○○’을 작게 / 로고는 파란색 원형입니다 / 시안은 2종 보고 싶습니다"></textarea>
+          <p class="hint">학원 슬로건이나 학원명 영문 표기가 있으면 함께 적어 주세요.</p>
+        </div>
+
+        <p class="form-msg" id="cover-msg" role="status" aria-live="polite"></p>
+        <div style="margin-top:10px">
+          <button class="btn btn-crimson" type="submit" id="cover-submit">표지 신청 보내기</button>
+        </div>
+      </form>
+
+      <div class="logo-note">
+        <b>고해상도 로고는 메일로 보내 주세요</b>
+        <p>AI·EPS·PDF 또는 배경이 투명한 PNG 파일이 가장 좋습니다. 아래 버튼을 누르면 메일 쓰기 창이 열리고, 받는 사람과 제목이 채워집니다. 파일을 붙여 보내 주세요.</p>
+        <a class="btn btn-line" href="mailto:peoplebooks.office@gmail.com?subject=%5B%ED%95%99%EC%9B%90%20%ED%91%9C%EC%A7%80%5D%20%EB%A1%9C%EA%B3%A0%20%EB%B0%8F%20%EC%8B%A0%EC%B2%AD%20%EC%84%9C%EB%A5%98&body=%ED%95%99%EC%9B%90%EB%AA%85%3A%20%0A%EC%9B%90%EC%9E%A5%EB%8B%98%20%EC%84%B1%ED%95%A8%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EA%B5%90%EC%9E%AC%3A%20%0A%0A*%20%EB%A1%9C%EA%B3%A0%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%20(AI%C2%B7PNG%20%EA%B6%8C%EC%9E%A5)">peoplebooks.office@gmail.com으로 로고 보내기</a>
+      </div>
+    </section>
+
+    <!-- ② 교재 활용 팁 -->
+    <section id="tips">
+      <p class="sec-kicker">02 · CLASSROOM</p>
+      <h2>교재 활용 팁 · 진도표</h2>
+      <p class="sec-sub">그대로 쓰셔도 되고, 학원 진도에 맞게 고쳐 쓰셔도 됩니다. 편당 15단원은 A(기초·입문)와 A+(기본·실전)가 주제 1:1로 대응합니다.</p>
+
+      <div style="margin-top:16px">
+        <div class="scroll">
+          <table class="tt">
+            <caption>① 주 1회 클리닉 · 15주에 한 편</caption>
+            <thead><tr><th>주차</th><th>유형 A</th><th>유형 A+</th><th>수업 포인트</th></tr></thead>
+            <tbody>
+              <tr><td>1주</td><td class="n">01단원</td><td class="n">01단원</td><td>10분 예열로 개념어부터</td></tr>
+              <tr><td>2주</td><td class="n">02단원</td><td class="n">02단원</td><td>3컷 상황극 → 자기 말로</td></tr>
+              <tr><td>3주</td><td class="n">03단원</td><td class="n">03단원</td><td>끊어 읽기 표시 확인</td></tr>
+              <tr><td>4주</td><td class="n">04단원</td><td class="n">04단원</td><td>1~4주 복습 · 오답 정리</td></tr>
+              <tr><td>5주</td><td class="n">05단원</td><td class="n">05단원</td><td>대조표를 함께 채우기</td></tr>
+              <tr><td>6주</td><td class="n">06단원</td><td class="n">06단원</td><td>학생이 해설 발표</td></tr>
+              <tr><td>7주</td><td class="n">07단원</td><td class="n">07단원</td><td>실전 미니 지문 1회</td></tr>
+              <tr><td>8주</td><td class="n">08단원</td><td class="n">08단원</td><td>중간 점검 · 진도 조정</td></tr>
+              <tr><td>9주</td><td class="n">09단원</td><td class="n">09단원</td><td>어휘 확인 5분</td></tr>
+              <tr><td>10주</td><td class="n">10단원</td><td class="n">10단원</td><td>문장 성분 짚기</td></tr>
+              <tr><td>11주</td><td class="n">11단원</td><td class="n">11단원</td><td>지문 요약 3문장</td></tr>
+              <tr><td>12주</td><td class="n">12단원</td><td class="n">12단원</td><td>1~12주 복습</td></tr>
+              <tr><td>13주</td><td class="n">13단원</td><td class="n">13단원</td><td>실전 미니 지문 2회</td></tr>
+              <tr><td>14주</td><td class="n">14단원</td><td class="n">14단원</td><td>오답만 다시 풀기</td></tr>
+              <tr><td>15주</td><td class="n">15단원</td><td class="n">15단원</td><td>한 편 마무리 · 총정리</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">주 1회 40분 기준으로, 한 주에 주제 하나(A·A+ 한 장씩)를 끝냅니다. 진도가 빠른 반은 두 단원씩 묶어 8주에 끝내도 좋습니다.</p>
+      </div>
+
+      <div style="margin-top:22px">
+        <div class="scroll">
+          <table class="tt">
+            <caption>② 방학 특강 4주 · 주 3회에 한 편</caption>
+            <thead><tr><th>주차</th><th>1회차</th><th>2회차</th><th>3회차</th></tr></thead>
+            <tbody>
+              <tr><td>1주</td><td class="n">A 01~03</td><td class="n">A 04~06</td><td class="n">A+ 01~03</td></tr>
+              <tr><td>2주</td><td class="n">A 07~09</td><td class="n">A 10~12</td><td class="n">A+ 04~06</td></tr>
+              <tr><td>3주</td><td class="n">A 13~15</td><td class="n">A+ 07~10</td><td class="n">A+ 11~13</td></tr>
+              <tr><td>4주</td><td class="n">A+ 14~15</td><td class="n">정답·해설 총정리</td><td class="n">모의 지문 실전</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">회당 90분이면 충분합니다. 8편(화법·작문, 12단원)은 같은 방식으로 4주에 여유 있게 마무리하실 수 있습니다.</p>
+      </div>
+
+      <ul class="tips">
+        <li><b>수업 30분 전 워밍업</b>단원 첫 장의 ‘10분 예열’과 핵심 단어 표만 먼저 읽게 하면, 본수업에서 지문에 들어가는 시간이 확 줄어듭니다.</li>
+        <li><b>개념어는 학생 말로</b>A단원의 3컷 상황극은 학생이 소리 내어 읽고, 개념어를 자기 말로 바꿔 말하게 해 주세요. 채점은 그 한 문장으로 합니다.</li>
+        <li><b>끊어 읽기는 손으로</b>슬래시로 문장을 끊은 뒤, 끊은 자리마다 ‘무엇을 말하는 부분인지’를 표시하게 하면 문장 성분이 자연스럽게 잡힙니다.</li>
+        <li><b>A+는 대조표로</b>두 개념을 나란히 놓은 표를 칠판에 함께 채우세요. 빈칸을 학생이 채우면 비교 구조가 그대로 남습니다.</li>
+        <li><b>해설은 5분 자기 채점</b>수업 끝 5분에 스스로 채점하고, 틀린 단원만 다음 주에 다시 봅니다. 숙제는 단원 하나에 10~15분 분량입니다.</li>
+        <li><b>약점 보충은 3~4편만</b>모든 편을 다 하기 어려우면, 학생이 약한 영역 3~4편만 골라 집중하시면 됩니다.</li>
+      </ul>
+
+      <h3 style="font-size:15px;margin:24px 0 0;color:var(--crimson)">다른 교재는 이렇게</h3>
+      <div class="books">
+        <div class="book">
+          <span class="k">고학년 파닉스</span>
+          <b>6파트 24유닛 · 주 2유닛</b>
+          <p>12주에 한 권. 파트가 끝날 때마다 복습 유닛으로 되돌아와 소리 내어 읽기를 확인하시면 좋습니다.</p>
+        </div>
+        <div class="book">
+          <span class="k">중등국어 길라잡이</span>
+          <b>예비중 12주</b>
+          <p>주 1장씩, 중학교 국어 수업 방식을 미리 익히는 용도. 첫 수업에 목차를 함께 펴고 12주 계획을 학생 손으로 적게 해 보세요.</p>
+        </div>
+        <div class="book">
+          <span class="k">AI를 지휘하는 수학 1·2·3</span>
+          <b>수업 전 읽기 숙제</b>
+          <p>1권(입문)은 학기 중, 2·3권은 방학에. 읽고 온 장을 5분 질문으로 확인하면 개념 수업 시간이 짧아집니다.</p>
+        </div>
+        <div class="book">
+          <span class="k">중1 과학 예습서</span>
+          <b>겨울방학 8주</b>
+          <p>주 1주제씩 예습으로 쓰고, 개학 후 학교 진도와 맞춰 복습 자료로 다시 활용하시면 좋습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="margin-top:26px;background:var(--ivory-2);border:1px solid #EBDCC6;border-radius:14px;padding:16px">
+      <b style="font-size:13.5px;color:var(--crimson)">진도표를 학원에 맞춰 드립니다</b>
+      <p style="margin:5px 0 10px;font-size:12.5px;color:var(--ink2);line-height:1.62">학원 수업 요일·횟수와 학생 수준을 알려 주시면, 그에 맞춘 진도표와 수업 지도안을 만들어 드립니다.</p>
+      <a class="btn btn-crimson" href="tel:01022555841" style="min-height:48px;font-size:14px">총괄이사 최금란 010-2255-5841</a>
+    </div>
+  </div>
+
+  <div class="lfoot">
+    <div class="wrap">
+      <div class="fl">
+        <a href="../academy-partner/">학원 협력 안내</a>
+        <a href="../">도서출판 피플 홈</a>
+        <a href="https://chaminjae.or.kr/peopleworks/">주식회사 피플원</a>
+        <a href="mailto:peoplebooks.office@gmail.com">peoplebooks.office@gmail.com</a>
+      </div>
+      <p>도서출판 피플 · 주식회사 피플원 · 총괄이사 최금란 010-2255-5841<br>
+        이 페이지의 진도표와 수업 팁은 협력 학원 선생님을 위한 안내이며, 학원 상황에 맞게 고쳐 쓰셔도 됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var PASSWORD = "people2027";
+  var KEY = "pb_lounge_ok_v1";
+  var gate = document.getElementById("gate");
+  var inside = document.getElementById("inside");
+  var form = document.getElementById("gate-form");
+  var pw = document.getElementById("pw");
+  var msg = document.getElementById("gate-msg");
+  var card = form;
+
+  function open() {
+    gate.hidden = true;
+    inside.hidden = false;
+    window.scrollTo(0, 0);
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  }
+
+  try {
+    if (sessionStorage.getItem(KEY) === "1") open();
+  } catch (e) {}
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = (pw.value || "").trim();
+    if (v === PASSWORD) {
+      msg.textContent = "";
+      open();
+      return;
+    }
+    msg.textContent = v ? "비밀번호가 맞지 않습니다. 다시 확인해 주세요." : "비밀번호를 입력해 주세요.";
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+    pw.select();
+  });
+
+  document.getElementById("logout").addEventListener("click", function () {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    inside.hidden = true;
+    gate.hidden = false;
+    pw.value = "";
+    msg.textContent = "";
+    window.scrollTo(0, 0);
+  });
+
+  /* ── 표지 신청 폼 ── */
+  var cf = document.getElementById("cover-form");
+  var cmsg = document.getElementById("cover-msg");
+  var submitBtn = document.getElementById("cover-submit");
+
+  document.querySelectorAll("#c-books label").forEach(function (l) {
+    var box = l.querySelector("input");
+    box.addEventListener("change", function () {
+      l.classList.toggle("on", box.checked);
+    });
+  });
+
+  function checkedBooks() {
+    return Array.prototype.map
+      .call(document.querySelectorAll("#c-books input:checked"), function (i) { return i.value; })
+      .join(", ");
+  }
+
+  function val(id) { return (document.getElementById(id).value || "").trim(); }
+
+  function setMsg(text, kind) {
+    cmsg.textContent = text;
+    cmsg.className = "form-msg" + (kind ? " " + kind : "");
+  }
+
+  cf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = val("c-name"), owner = val("c-owner"), phone = val("c-phone"), email = val("c-email");
+    var books = checkedBooks(), memo = val("c-memo");
+
+    if (!name) { setMsg("학원명을 입력해 주세요.", "err"); document.getElementById("c-name").focus(); return; }
+    if (!owner) { setMsg("원장님 성함을 입력해 주세요.", "err"); document.getElementById("c-owner").focus(); return; }
+    if (!phone) { setMsg("연락처를 입력해 주세요.", "err"); document.getElementById("c-phone").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg("이메일 주소를 확인해 주세요.", "err"); document.getElementById("c-email").focus(); return; }
+    if (!books) { setMsg("희망 교재를 하나 이상 골라 주세요.", "err"); return; }
+
+    var payload = {
+      "학원명": name,
+      "원장님 성함": owner,
+      "연락처": phone,
+      "이메일": email,
+      "희망 교재": books,
+      "표지 요청 사항": memo || "-",
+      "접수 경로": "원장님 전용 라운지 · 전용 표지 신청",
+      _subject: "[학원 표지 신청] " + name + " · " + owner
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "보내는 중…";
+    setMsg("", "");
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = window.setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+
+    function done() {
+      window.clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "표지 신청 보내기";
+    }
+
+    fetch("https://formsubmit.co/ajax/peoplebooks.office@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, data: d || {} }; });
+      })
+      .then(function (r) {
+        if (!(r.ok && (r.data.success === "true" || r.data.success === true))) throw new Error("failed");
+        done();
+        setMsg("신청이 접수되었습니다. 2~3일 안에 시안을 이메일로 보내 드립니다. 고해상도 로고 파일은 아래 메일 버튼으로 함께 보내 주세요.", "ok");
+        cf.reset();
+        document.querySelectorAll("#c-books label").forEach(function (l) { l.classList.remove("on"); });
+      })
+      .catch(function () {
+        done();
+        var body = "학원명: " + name + "%0A원장님 성함: " + owner + "%0A연락처: " + phone +
+          "%0A희망 교재: " + encodeURIComponent(books) + "%0A요청 사항: " + encodeURIComponent(memo);
+        setMsg("자동 접수가 지금은 되지 않았습니다. 잠시 뒤 다시 눌러 주시거나, 010-2255-5841로 전화 주세요.", "err");
+        cmsg.insertAdjacentHTML("afterend",
+          '<p class="form-msg"><a href="mailto:peoplebooks.office@gmail.com?subject=' +
+          encodeURIComponent("[학원 표지 신청] " + name) + "&body=" + body +
+          '" style="color:#690F1B;font-weight:800">→ 같은 내용을 메일로 보내기</a></p>');
+      });
+  });
+})();
+</script>
+</body>
+</html>
