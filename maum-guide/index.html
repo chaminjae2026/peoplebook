@@ -318,7 +318,10 @@
   document.getElementById('btn-share').addEventListener('click', function(){
     if (navigator.share){
       navigator.share({ title: '아이와 함께 읽는 《마음 씨앗》 활용법', text: '하루 10분, 그림 → 한마디 → 한 줄. 62초 영상으로 보세요.', url: pageUrl })
-        .catch(function(){});
+        .catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copy(shareText, '링크를 복사했어요. 카카오톡·문자에 붙여 넣어 보내 주세요.');
+        });
     } else {
       copy(shareText, '복사했어요. 카카오톡에 붙여 넣어 보내 주세요.');
     }
