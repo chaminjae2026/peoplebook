@@ -2,7 +2,7 @@
 
 사람의 이야기를 담아 책으로 잇는 출판 공간, 도서출판 피플의 공식 홈페이지입니다.
 
-- 주소: https://chaminjae2026.github.io/peoplebook/ (→ https://chaminjae.or.kr/peoplebook/)
+- 주소: https://peoplebook.co.kr/
 - 작가 모집 공유 링크: https://chaminjae.or.kr/peoplebook/writer/
 - 공식 블로그: https://blog.naver.com/peoplebook_kr
 - 문의: peoplebooks.office@gmail.com
