@@ -3,7 +3,7 @@
   "use strict";
 
   var BLOG = "https://blog.naver.com/peoplebook_kr";
-  var SITE = "https://chaminjae.or.kr/peoplebook/";
+  var SITE = "https://peoplebook.co.kr/";
 
   var BOOKS = {
     maeum1: {
@@ -1297,7 +1297,7 @@
   }
 
   /* ---------- 작가 모집 공유 링크 ---------- */
-  var WRITER_URL = "https://chaminjae.or.kr/peoplebook/writer/";
+  var WRITER_URL = "https://peoplebook.co.kr/writer/";
   var WRITER_TITLE = "작가의 꿈, 도서출판 피플이 이루어드리겠습니다";
   var WRITER_TEXT =
     "꼬마 작가 일기장, 소중한 육아일기, 학생 수행평가 기록, 원장님·선생님 이야기까지 한 권의 책으로 만들어 드립니다.";

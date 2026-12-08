@@ -3,7 +3,7 @@
 사람의 이야기를 담아 책으로 잇는 출판 공간, 도서출판 피플의 공식 홈페이지입니다.
 
 - 주소: https://peoplebook.co.kr/
-- 작가 모집 공유 링크: https://chaminjae.or.kr/peoplebook/writer/
+- 작가 모집 공유 링크: https://peoplebook.co.kr/writer/
 - 공식 블로그: https://blog.naver.com/peoplebook_kr
 - 문의: peoplebooks.office@gmail.com
 
@@ -33,9 +33,9 @@
 
 ## 책 링크 보내기
 
-- 책마다 전용 공유 페이지 `https://chaminjae.or.kr/peoplebook/book/<id>/` 가 있고, 카카오톡·문자 미리보기에는 그 책의 표지·제목·소개가 뜹니다. 페이지를 열면 `https://chaminjae.or.kr/peoplebook/?book=<id>` 로 넘어가 그 책의 상세 창이 바로 열립니다 (`shooter` `science1` `suneungA` `suneungAplus` `wb1` `wb2` `wb3` `wb4` `wb5` `wb6` `wb7` `wb8` `nogachi` `aimath1` `aimath2` `aimath3` `gugeo` `gh1932` `phonics` `guide` `maeum2` `maeum1`).
-- 《AI를 지휘하는 수학》 1·2·3권 묶음은 `https://chaminjae.or.kr/peoplebook/series/` (열면 `#series`로 이동).
-- 《수능국어 워크북》 전 8편 묶음은 `https://chaminjae.or.kr/peoplebook/series-korean/` (열면 `#series-korean`으로 이동).
+- 책마다 전용 공유 페이지 `https://peoplebook.co.kr/book/<id>/` 가 있고, 카카오톡·문자 미리보기에는 그 책의 표지·제목·소개가 뜹니다. 페이지를 열면 `https://peoplebook.co.kr/?book=<id>` 로 넘어가 그 책의 상세 창이 바로 열립니다 (`shooter` `science1` `suneungA` `suneungAplus` `wb1` `wb2` `wb3` `wb4` `wb5` `wb6` `wb7` `wb8` `nogachi` `aimath1` `aimath2` `aimath3` `gugeo` `gh1932` `phonics` `guide` `maeum2` `maeum1`).
+- 《AI를 지휘하는 수학》 1·2·3권 묶음은 `https://peoplebook.co.kr/series/` (열면 `#series`로 이동).
+- 《수능국어 워크북》 전 8편 묶음은 `https://peoplebook.co.kr/series-korean/` (열면 `#series-korean`으로 이동).
 - 책 상세 창의 「🔗 이 책 링크 보내기」를 누르면 **책 링크 + 도서출판 피플 홈페이지 + 블로그** 세 주소가 한 번에 복사됩니다(휴대폰에서는 공유 시트). 옆의 「이 책 링크」는 책 주소만 복사합니다.
 - 《AI를 지휘하는 수학》 1·2·3권 묶음(`#series`)과 《수능국어 워크북》 전 8편 묶음(`#series-korean`)에도 각각 「시리즈 링크 보내기」 버튼이 있습니다.
 
@@ -44,7 +44,7 @@
 - `index.html` — 한 페이지 구성 (대문 · 출판사 소개 · 최신작 · 도서출판 피플의 책들 · 책 속 한 장 · 교재 구입 안내 · 채널 · 작가 모집 · 문의)
 - `book/<id>/index.html`, `series/index.html`, `series-korean/index.html` — 책별·시리즈 공유(OG) 페이지. 그 책의 미리보기 카드(`assets/img/og/book-<id>.jpg`)를 싣고 열면 바로 상세 창으로 이동합니다
 - `maum-guide/index.html` — 《마음 씨앗》 아이와 함께 읽는 활용법 (62초 안내 영상 · 세 단계 · 카톡/링크 보내기 · 이메일 가이드 신청 → FormSubmit `peoplebooks.office@gmail.com`, `thanks.html`), `maum-guide/maum-guide.mp4`·`poster.jpg`·`guide-summary.pdf`
-- `writer/index.html` — 작가 모집 공유용 바로가기 (`https://chaminjae.or.kr/peoplebook/writer/`). 카카오톡·문자 미리보기 메타를 싣고, 열면 `#program`(작가 모집)으로 바로 이동합니다
+- `writer/index.html` — 작가 모집 공유용 바로가기 (`https://peoplebook.co.kr/writer/`). 카카오톡·문자 미리보기 메타를 싣고, 열면 `#program`(작가 모집)으로 바로 이동합니다
 - `assets/style.css` — 화면 스타일 (작가 모집 공유 버튼·토스트 포함)
 - `assets/app.js` — 책 상세 창(대화상자, 책 속 미리보기 포함), 지면 확대 보기, 작가 모집 공유 링크 복사·공유 시트, 책별·시리즈별 링크 보내기와 책 딥링크(`?book=shooter` 등)
 - `assets/img/` — 표지·지면 이미지, 작가 모집 공유 카드 `og-writer.jpg` (1200×630)
