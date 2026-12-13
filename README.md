@@ -7,7 +7,7 @@
 - 공식 블로그: https://blog.naver.com/peoplebook_kr
 - 문의: peoplebooks.office@gmail.com
 
-## 책 (스물두 권) · 지은이: 동화·인문·에세이 `한사람` / 사격선수의 기록 `김연재` / 학습 교재·워크북 `도서출판 피플 교육개발원`
+## 책 (스물여섯 권) · 지은이: 동화·인문·에세이 `한사람` / 사격선수의 기록 `김연재` / 학습 교재·워크북 `도서출판 피플 교육개발원`
 
 - 《수능국어 워크북 ①》 비문학편 ① 인문·사회·법 — 유형 A 15 + 유형 A+ 15 · 30단원 (40쪽 · 46배판 188×254mm · 실물 13,000원 · 출력용 PDF 가정용 5,900원/학원·수업용 11,800원 · 지은이 도서출판 피플 교육개발원)
 - 《수능국어 워크북 ②》 비문학편 ② 경제·금융 집중 — 유형 A 15 + 유형 A+ 15 · 30단원 (40쪽 · 13,000원)
@@ -33,7 +33,7 @@
 
 ## 책 링크 보내기
 
-- 책마다 전용 공유 페이지 `https://peoplebook.co.kr/book/<id>/` 가 있고, 카카오톡·문자 미리보기에는 그 책의 표지·제목·소개가 뜹니다. 페이지를 열면 `https://peoplebook.co.kr/?book=<id>` 로 넘어가 그 책의 상세 창이 바로 열립니다 (`shooter` `eng1` `eng1_2` `bio` `science1` `suneungA` `suneungAplus` `wb1` `wb2` `wb3` `wb4` `wb5` `wb6` `wb7` `wb8` `nogachi` `aimath1` `aimath2` `aimath3` `gugeo` `chem` `gh1932` `phonics` `guide` `maeum2` `maeum1`).
+- 책마다 전용 공유 페이지 `https://peoplebook.co.kr/book/<id>/` 가 있고, 카카오톡·문자 미리보기에는 그 책의 표지·제목·소개가 뜹니다. 페이지를 열면 `https://peoplebook.co.kr/?book=<id>` 로 넘어가 그 책의 상세 창이 바로 열립니다 (`shooter` `eng1` `eng1_2` `eng2_1` `bio` `science1` `suneungA` `suneungAplus` `wb1` `wb2` `wb3` `wb4` `wb5` `wb6` `wb7` `wb8` `nogachi` `aimath1` `aimath2` `aimath3` `gugeo` `chem` `gh1932` `phonics` `guide` `maeum2` `maeum1`).
 - 《AI를 지휘하는 수학》 1·2·3권 묶음은 `https://peoplebook.co.kr/series/` (열면 `#series`로 이동).
 - 《수능국어 워크북》 전 8편 묶음은 `https://peoplebook.co.kr/series-korean/` (열면 `#series-korean`으로 이동).
 - 책 상세 창의 「🔗 이 책 링크 보내기」를 누르면 **책 링크 + 도서출판 피플 홈페이지 + 블로그** 세 주소가 한 번에 복사됩니다(휴대폰에서는 공유 시트). 옆의 「이 책 링크」는 책 주소만 복사합니다.

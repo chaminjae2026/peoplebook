@@ -4103,3 +4103,90 @@ html:not(.js) .reveal {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- 대문 슬라이드 — 중2 영문법 1권의 딥 버건디 ---------- */
+.tone-19 {
+  background: radial-gradient(130% 95% at 50% 0%, #8f2646 0%, #6a1b34 46%, #2c0a15 100%);
+}
+
+/* ---------- 최신작 열두 칸 (중2 영문법 1권 추가 · 4×3 균형) ---------- */
+.book-grid--twelve {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.book-grid--twelve .book-body {
+  padding: 16px 18px 18px;
+}
+.book-grid--twelve .book-cover {
+  padding: 22px 26px 26px 20px;
+}
+.book-grid--twelve .book-title {
+  font-size: 1.02rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--twelve {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--twelve {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 최신작 마지막 칸 — 책 전체로 가는 타일 ---------- */
+.book--all {
+  background: linear-gradient(165deg, #fbfaf7 0%, #f0ece3 100%);
+  border-color: var(--line-strong);
+}
+.book--all:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+}
+.book-all-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  padding: 30px 22px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+.book-all-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.book-all-no {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #6a1b34;
+}
+.book-all-copy b {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+.book-all-copy span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.book-all-arrow {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #6a1b34;
+}
