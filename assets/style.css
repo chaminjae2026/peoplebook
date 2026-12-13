@@ -4024,3 +4024,34 @@ html:not(.js) .reveal {
 .tone-16 {
   background: radial-gradient(130% 95% at 50% 0%, #26557a 0%, #163a57 46%, #0b1f33 100%);
 }
+
+/* ---------- 최신작 아홉 권 (중1 영문법 추가 · 3×3 균형) ---------- */
+.book-grid--nine {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.book-grid--nine .book-body {
+  padding: 15px 16px 17px;
+}
+.book-grid--nine .book-cover {
+  padding: 20px 24px 24px 18px;
+}
+.book-grid--nine .book-title {
+  font-size: 1rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--nine {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--nine {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 대문 슬라이드 — 중1 영문법의 딥 그린 ---------- */
+.tone-17 {
+  background: radial-gradient(130% 95% at 50% 0%, #2d6a52 0%, #17423a 46%, #081c17 100%);
+}
