@@ -4055,3 +4055,51 @@ html:not(.js) .reveal {
 .tone-17 {
   background: radial-gradient(130% 95% at 50% 0%, #2d6a52 0%, #17423a 46%, #081c17 100%);
 }
+
+/* ---------- 대문 슬라이드 — 중1 영문법 2부의 딥 틸 블루 ---------- */
+.tone-18 {
+  background: radial-gradient(130% 95% at 50% 0%, #2a6a80 0%, #1a5266 46%, #071b25 100%);
+}
+
+/* ---------- 최신작 열 권 (중1 영문법 2부 추가 · 5×2 균형) ---------- */
+.book-grid--ten {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.book-grid--ten .book-body {
+  padding: 15px 16px 17px;
+}
+.book-grid--ten .book-cover {
+  padding: 20px 24px 24px 18px;
+}
+.book-grid--ten .book-title {
+  font-size: 0.97rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--ten {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--ten {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 도서출판 피플의 책들 — 아홉 권 (3×3 균형) ---------- */
+.book-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--three {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--three {
+    grid-template-columns: 1fr;
+  }
+}
