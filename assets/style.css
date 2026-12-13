@@ -3993,3 +3993,34 @@ html:not(.js) .reveal {
     gap: 14px;
   }
 }
+
+/* ---------- 최신작 여덟 권 (고등생명 길라잡이 추가 · 4×2 균형) ---------- */
+.book-grid--eight {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.book-grid--eight .book-body {
+  padding: 15px 16px 17px;
+}
+.book-grid--eight .book-cover {
+  padding: 20px 24px 24px 18px;
+}
+.book-grid--eight .book-title {
+  font-size: 0.95rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--eight {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--eight {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 대문 슬라이드 — 고등생명 길라잡이의 사파이어 네이비 ---------- */
+.tone-16 {
+  background: radial-gradient(130% 95% at 50% 0%, #26557a 0%, #163a57 46%, #0b1f33 100%);
+}
