@@ -4190,3 +4190,77 @@ html:not(.js) .reveal {
   font-size: 1.1rem;
   color: #6a1b34;
 }
+
+/* ---------- 대문 슬라이드 — 중2 영문법 2권의 딥 인디고 ---------- */
+.tone-20 {
+  background: radial-gradient(130% 95% at 50% 0%, #4b538c 0%, #3a3f6e 46%, #14172e 100%);
+}
+
+/* ---------- 최신작 줄 아래 — 책 전체로 가는 띠 ---------- */
+.books-allbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 20px 28px;
+  background: linear-gradient(120deg, #fbfaf7 0%, #f0ece3 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.books-allbar:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  box-shadow: 0 30px 54px -38px rgba(23, 24, 28, 0.55);
+}
+.books-allbar-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.books-allbar-no {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #3a3f6e;
+}
+.books-allbar-copy {
+  flex: 1;
+  min-width: 0;
+}
+.books-allbar-copy b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.books-allbar-copy span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.books-allbar-arrow {
+  font-size: 1.15rem;
+  color: #3a3f6e;
+}
+@media (max-width: 620px) {
+  .books-allbar {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 18px 20px;
+  }
+  .books-allbar-copy {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .books-allbar-arrow {
+    margin-left: auto;
+  }
+}
