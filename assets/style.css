@@ -4264,3 +4264,154 @@ html:not(.js) .reveal {
     margin-left: auto;
   }
 }
+
+/* ============ 시리즈 — 이야기로 먼저 만나는 중등 영문법 ============ */
+.series-ribbon--eng {
+  background: #12332c;
+}
+
+.series-ribbon--eng .sr-badge {
+  background: #efe0bd;
+  color: #12332c;
+}
+
+.series-feature--eng {
+  margin-top: 22px;
+  border-color: #22343a;
+  background: radial-gradient(120% 130% at 8% 0%, #1d3b39 0%, #14262a 52%, #0b1517 100%);
+}
+
+.sf-steps--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sf-soon {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sf-soon-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #d8bd86;
+}
+
+.sf-soon-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sf-soon-list li {
+  padding: 13px 15px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sf-soon-no {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(216, 189, 134, 0.86);
+}
+
+.sf-soon-list b {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.sf-soon-list li > span:last-child {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 1080px) {
+  .sf-steps--4 {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+
+  .sf-steps--4 .sf-step + .sf-step {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .sf-steps--4 .sf-step:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: clamp(16px, 2.2vw, 28px);
+  }
+}
+
+@media (max-width: 900px) {
+  .sf-steps--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .sf-steps--4 .sf-step:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .sf-step + .sf-step {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .sf-soon-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 중3 자리 — 교재 완성본과 집필 중인 권을 나란히 */
+.sf-soon-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.sf-soon-cover {
+  flex: none;
+  display: block;
+  width: 52px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.8);
+}
+
+.sf-soon-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sf-soon-cover--empty {
+  height: 70px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sf-soon-item .sf-soon-text {
+  display: block;
+}
+
+.sf-soon-item--ready {
+  border-style: solid;
+  border-color: rgba(216, 189, 134, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+}
