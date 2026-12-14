@@ -4196,6 +4196,11 @@ html:not(.js) .reveal {
   background: radial-gradient(130% 95% at 50% 0%, #4b538c 0%, #3a3f6e 46%, #14172e 100%);
 }
 
+/* ---------- 대문 슬라이드 — 중3 영문법 1편의 딥 브론즈 · 에스프레소 ---------- */
+.tone-21 {
+  background: radial-gradient(130% 95% at 50% 0%, #6b4f3a 0%, #4b3728 46%, #241914 100%);
+}
+
 /* ---------- 최신작 줄 아래 — 책 전체로 가는 띠 ---------- */
 .books-allbar {
   display: flex;
@@ -4414,4 +4419,62 @@ html:not(.js) .reveal {
   border-style: solid;
   border-color: rgba(216, 189, 134, 0.5);
   background: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- 책들 줄 — 열여섯 칸 (중3 영문법 1편 추가 · 4×4 균형) ---------- */
+.book-grid--sixteen {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.book-grid--sixteen .book-body {
+  padding: 16px 18px 18px;
+}
+.book-grid--sixteen .book-cover {
+  padding: 22px 26px 26px 20px;
+}
+.book-grid--sixteen .book-title {
+  font-size: 1.02rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--sixteen {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--sixteen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sf-steps--5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1080px) {
+  .sf-steps--5 {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+  }
+
+  .sf-steps--5 .sf-step + .sf-step {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .sf-steps--5 .sf-step:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: clamp(16px, 2.2vw, 28px);
+  }
+}
+
+@media (max-width: 900px) {
+  .sf-steps--5 {
+    grid-template-columns: 1fr;
+  }
+
+  .sf-steps--5 .sf-step:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+  }
 }
