@@ -4201,6 +4201,11 @@ html:not(.js) .reveal {
   background: radial-gradient(130% 95% at 50% 0%, #6b4f3a 0%, #4b3728 46%, #241914 100%);
 }
 
+/* ---------- 대문 슬라이드 — 중3 영문법 2편의 딥 플럼 · 오버진 ---------- */
+.tone-22 {
+  background: radial-gradient(130% 95% at 50% 0%, #6b4a70 0%, #4c2f50 46%, #221325 100%);
+}
+
 /* ---------- 최신작 줄 아래 — 책 전체로 가는 띠 ---------- */
 .books-allbar {
   display: flex;
@@ -4477,4 +4482,91 @@ html:not(.js) .reveal {
     border-left: 0;
     padding-left: 0;
   }
+}
+
+/* ---------- 책들 줄 — 스무 칸 (중3 영문법 2편·AI 수학 3권 합류 · 4×5 균형) ---------- */
+.book-grid--twenty {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.book-grid--twenty .book-body {
+  padding: 16px 18px 18px;
+}
+.book-grid--twenty .book-cover {
+  padding: 22px 26px 26px 20px;
+}
+.book-grid--twenty .book-title {
+  font-size: 1.02rem;
+}
+@media (max-width: 1080px) {
+  .book-grid.book-grid--twenty {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .book-grid.book-grid--twenty {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sf-steps--6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+@media (max-width: 1180px) {
+  .sf-steps--6 {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 22px;
+  }
+
+  .sf-steps--6 .sf-step:nth-child(4) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .sf-steps--6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .sf-steps--6 {
+    grid-template-columns: 1fr;
+  }
+
+  .sf-steps--6 .sf-step:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.sf-done-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 6권 줄 — 표지 아래 설명 길이가 달라도 '자세히 보기'가 한 줄에 서도록 */
+.sf-steps--6 .sf-step {
+  display: flex;
+}
+
+.sf-steps--6 .sf-book {
+  height: 100%;
+}
+
+.sf-steps--6 .sf-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.sf-steps--6 .sf-more {
+  margin-top: auto;
+  padding-top: 12px;
 }
