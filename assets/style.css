@@ -4586,8 +4586,8 @@ html:not(.js) .reveal {
 
 .sf-author-photo {
   flex: none;
-  width: 62px;
-  height: 62px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 18%;
@@ -4648,8 +4648,8 @@ html:not(.js) .reveal {
 
 .dialog-top .dialog-author img {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 18%;
@@ -4692,8 +4692,8 @@ html:not(.js) .reveal {
   }
 
   .sf-author-photo {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
   }
 
   .sf-author-line {
