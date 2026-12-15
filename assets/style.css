@@ -4570,3 +4570,137 @@ html:not(.js) .reveal {
   margin-top: auto;
   padding-top: 12px;
 }
+
+/* ---------- 영문법 시리즈 — 지은이 Josh쌤(김연준) ---------- */
+.sf-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  max-width: 640px;
+  padding: 12px 18px 12px 12px;
+  border: 1px solid rgba(216, 189, 134, 0.26);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.sf-author-photo {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: #fff;
+  border: 2px solid rgba(216, 189, 134, 0.6);
+}
+
+.sf-author-text {
+  min-width: 0;
+}
+
+.sf-author-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.sf-author-name span {
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  background: #efe0bd;
+  color: #12332c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sf-author-role {
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: rgba(216, 189, 134, 0.9);
+}
+
+.sf-author-line {
+  margin-top: 5px;
+  font-size: 12.2px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* 상세 창 — 지은이 한 줄 */
+.dialog-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfaf7;
+}
+
+.dialog-top .dialog-author img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid #e2ded4;
+  background: #fff;
+  box-shadow: none;
+}
+
+.dialog-author p {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.dialog-author b {
+  display: block;
+  font-size: 12.6px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.dialog-author b span {
+  margin-left: 5px;
+  padding: 1px 7px 2px;
+  border-radius: 999px;
+  background: #efe0bd;
+  color: #12332c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+@media (max-width: 620px) {
+  .sf-author {
+    gap: 11px;
+    padding: 11px 14px 11px 10px;
+    border-radius: 16px;
+    align-items: flex-start;
+  }
+
+  .sf-author-photo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .sf-author-line {
+    font-size: 11.8px;
+  }
+
+  .dialog-author {
+    align-items: flex-start;
+  }
+}
