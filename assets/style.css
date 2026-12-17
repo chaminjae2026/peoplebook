@@ -4226,6 +4226,28 @@ html:not(.js) .reveal {
   background: radial-gradient(130% 95% at 50% 0%, #6b4419 0%, #3b2a19 46%, #1a1c26 100%);
 }
 
+
+/* ---------- 대문 슬라이드 — 중3 과학의 딥 플럼 · 버건디 ---------- */
+.tone-24 {
+  background: radial-gradient(130% 95% at 50% 0%, #6b3d5c 0%, #3b2140 46%, #1a1019 100%);
+}
+
+/* ============ 시리즈 — 겨울방학 8주 완성! 중1·중2·중3 과학 ============ */
+.series-ribbon--sci {
+  background: #3b2140;
+}
+
+.series-ribbon--sci .sr-badge {
+  background: #f0d9e3;
+  color: #3b2140;
+}
+
+.series-feature--sci {
+  margin-top: 22px;
+  border-color: #3d2542;
+  background: radial-gradient(120% 130% at 8% 0%, #4a2a4f 0%, #2d1a33 52%, #170e1c 100%);
+}
+
 /* ---------- 최신작 줄 아래 — 책 전체로 가는 띠 ---------- */
 .books-allbar {
   display: flex;
