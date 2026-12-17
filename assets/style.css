@@ -4222,6 +4222,10 @@ html:not(.js) .reveal {
   background: radial-gradient(130% 95% at 50% 0%, #6b4a70 0%, #4c2f50 46%, #221325 100%);
 }
 
+.tone-23 {
+  background: radial-gradient(130% 95% at 50% 0%, #6b4419 0%, #3b2a19 46%, #1a1c26 100%);
+}
+
 /* ---------- 최신작 줄 아래 — 책 전체로 가는 띠 ---------- */
 .books-allbar {
   display: flex;
