@@ -4786,3 +4786,388 @@ html:not(.js) .reveal {
     align-items: flex-start;
   }
 }
+
+/* ---------- 교재 구매 방법 (2026-12-25) ---------- */
+
+.buy-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.buy-sub {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+
+.buy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.buy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12.8px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -16px rgba(44, 26, 255, 0.75);
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease),
+    border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.buy-link:hover,
+.buy-link:focus-visible {
+  background: var(--blue-deep);
+  transform: translateY(-1px);
+}
+
+.buy-link--ghost {
+  border-color: var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.buy-link--ghost:hover,
+.buy-link--ghost:focus-visible {
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.buy-url {
+  flex-basis: 100%;
+  font-size: 11.4px;
+  line-height: 1.55;
+  color: var(--muted-2);
+  overflow-wrap: anywhere;
+}
+
+/* 교보문고에서 판매 중인 18종 */
+.kyobo {
+  margin-top: 24px;
+  padding: 30px 30px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.kyobo-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kyobo-head h3 {
+  margin-top: 8px;
+  font-size: clamp(1.16rem, 1.8vw, 1.36rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+
+.kyobo-toggle {
+  flex: none;
+  padding: 9px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11.6px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.kyobo-toggle:hover,
+.kyobo-toggle:focus-visible {
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.kyobo-note {
+  margin-top: 12px;
+  font-size: 12.4px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.kyobo-group {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.kyobo-group summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 2px 14px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kyobo-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.kyobo-group summary::after {
+  content: "+";
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kyobo-group[open] summary::after {
+  content: "−";
+}
+
+.kyobo-group summary em {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.kyobo-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.kyobo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 2px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.kyobo-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.kyobo-info b {
+  font-size: 13.4px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.kyobo-price {
+  flex: none;
+  font-size: 12.2px;
+  font-weight: 800;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.kyobo-buy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 11.6px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.kyobo-buy:hover,
+.kyobo-buy:focus-visible {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* 책 상세 창 — 구매 버튼 */
+.dl-buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.dl-buy-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 12.6px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.dl-buy-btn--store {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 12px 26px -16px rgba(44, 26, 255, 0.75);
+}
+
+.dl-buy-btn--store:hover,
+.dl-buy-btn--store:focus-visible {
+  background: var(--blue-deep);
+  transform: translateY(-1px);
+}
+
+.dl-buy-btn--kyobo {
+  background: var(--ink);
+  color: #fff;
+}
+
+.dl-buy-btn--kyobo:hover,
+.dl-buy-btn--kyobo:focus-visible {
+  background: #2c2f36;
+  transform: translateY(-1px);
+}
+
+.dl-buy-btn--more {
+  border-color: var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.dl-buy-btn--more:hover,
+.dl-buy-btn--more:focus-visible {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.dl-buy-soon {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  color: var(--muted-2);
+  font-size: 12.2px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.dl-buy-note {
+  flex-basis: 100%;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+@media (max-width: 760px) {
+  .kyobo {
+    padding: 24px 18px 20px;
+  }
+
+  .kyobo-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .kyobo-item {
+    gap: 10px;
+    padding: 11px 0;
+  }
+
+  .kyobo-info b {
+    font-size: 13px;
+  }
+
+  .kyobo-buy {
+    padding: 8px 11px;
+    font-size: 11.2px;
+  }
+
+  .dl-buy-btn,
+  .dl-buy-soon {
+    padding: 11px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .buy-link {
+    width: 100%;
+  }
+
+  .kyobo {
+    padding: 22px 14px 16px;
+  }
+
+  .kyobo-info b {
+    font-size: 12.6px;
+  }
+}

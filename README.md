@@ -41,7 +41,7 @@
 
 ## 구조
 
-- `index.html` — 한 페이지 구성 (대문 · 출판사 소개 · 최신작 · 도서출판 피플의 책들 · 책 속 한 장 · 교재 구입 안내 · 채널 · 작가 모집 · 문의)
+- `index.html` — 한 페이지 구성 (대문 · 출판사 소개 · 최신작 · 도서출판 피플의 책들 · 책 속 한 장 · 교재 구매 방법(교보문고 18종) · 채널 · 작가 모집 · 문의)
 - `book/<id>/index.html`, `series/index.html`, `series-korean/index.html` — 책별·시리즈 공유(OG) 페이지. 그 책의 미리보기 카드(`assets/img/og/book-<id>.jpg`)를 싣고 열면 바로 상세 창으로 이동합니다
 - `maum-guide/index.html` — 《마음 씨앗》 아이와 함께 읽는 활용법 (62초 안내 영상 · 세 단계 · 카톡/링크 보내기 · 이메일 가이드 신청 → FormSubmit `peoplebooks.office@gmail.com`, `thanks.html`), `maum-guide/maum-guide.mp4`·`poster.jpg`·`guide-summary.pdf`
 - `writer/index.html` — 작가 모집 공유용 바로가기 (`https://peoplebook.co.kr/writer/`). 카카오톡·문자 미리보기 메타를 싣고, 열면 `#program`(작가 모집)으로 바로 이동합니다
